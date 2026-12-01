@@ -1,28 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adhe Naufal Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Work+Sans:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <!-- ===== PROFESSIONAL ANIMATED BACKGROUND ===== -->
-  <div class="animated-bg">
-    <div class="bg-shape shape-1"></div>
-    <div class="bg-shape shape-2"></div>
-    <div class="bg-shape shape-3"></div>
-  </div>
-
-
   <!-- ===== HEADER ===== -->
   <header class="header" id="header">
     <div class="nav-container">
-      <a href="#home" class="logo">Adhe Naufal Portfolio</a>
+      <a href="#home" class="logo">
+        <!-- 16-bit pixel sprout mark -->
+        <svg class="logo-mark" width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+          focusable="false">
+          <rect x="7" y="9" width="2" height="5" fill="#7A5230"></rect>
+          <rect x="5" y="13" width="6" height="2" fill="#5C3D24"></rect>
+          <rect x="4" y="5" width="3" height="2" fill="#3D6B4F"></rect>
+          <rect x="3" y="4" width="3" height="2" fill="#7A9A78"></rect>
+          <rect x="9" y="5" width="3" height="2" fill="#3D6B4F"></rect>
+          <rect x="10" y="4" width="3" height="2" fill="#7A9A78"></rect>
+          <rect x="7" y="7" width="2" height="2" fill="#3D6B4F"></rect>
+        </svg>
+        <span class="logo-text">Adhe Naufal Portfolio</span>
+      </a>
       <nav>
         <ul class="nav-links" id="nav-links">
           <li><a href="#home">Home</a></li>
@@ -34,232 +42,575 @@
           <li><a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf">Download CV</a></li>
         </ul>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-          <i class="fas fa-bars" id="menu-icon"></i>
+          <span class="px-icon" id="menu-icon" data-px="bars" aria-hidden="true"></span>
         </button>
       </nav>
+    </div>
+    <div class="header-progress-track" aria-hidden="true">
+      <div class="header-progress-bar" id="header-progress-bar"></div>
     </div>
   </header>
 
   <!-- ===== HERO ===== -->
+  <!-- Background image is set in styles.css via the --hero-image variable on .hero
+       (currently img/hero-cafe.gif) so it can be swapped in one place. -->
   <section id="home" class="hero">
-    <div class="hero-content animate-fade-in">
-      <h1>Hello, I'm Adhe Naufal Putra Purnomo</h1>
-      <p class="tagline">
-        A software engineer exploring the art of intuitive design, one pixel at a time.
-      </p>
-      <div class="hero-buttons">
-        <a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf" class="btn-primary">Download CV</a>
-        <a href="#projects" class="btn-secondary">View Portfolio</a>
-        <a href="#contact" class="btn-secondary">Contact Me</a>
-      </div>
-    </div>
-  </section>
+    <!-- Warm parchment/sunlight scrim for text contrast -->
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="animate-on-scroll">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-          <p>
-            As an active student at Binus University in my fifth semester who wants to enter and focus on UI/UX Design,
-            I believe that every digital interaction should feel natural and have its own uniqueness. With this portfolio,
-            I want to show my journey in creating experiences that are not only visually appealing, but also consider the user aspect.
+    <div class="hero-inner">
+      <div class="hero-card-wrap animate-fade-in">
+        <!-- Layered sunflower backing card -->
+        <div class="hero-card-backing" aria-hidden="true"></div>
+
+        <!-- Main parchment card -->
+        <div class="hero-content">
+          <!-- 16-bit pixel butterfly (top-right corner) -->
+          <svg class="hero-butterfly" width="36" height="28" viewBox="0 0 18 14" fill="none" aria-hidden="true"
+            focusable="false">
+            <rect x="2" y="2" width="4" height="4" fill="#E5B53A"></rect>
+            <rect x="3" y="3" width="2" height="2" fill="#FDF4D7"></rect>
+            <rect x="12" y="2" width="4" height="4" fill="#E5B53A"></rect>
+            <rect x="13" y="3" width="2" height="2" fill="#FDF4D7"></rect>
+            <rect x="3" y="6" width="4" height="4" fill="#D97B38"></rect>
+            <rect x="11" y="6" width="4" height="4" fill="#D97B38"></rect>
+            <rect x="8" y="3" width="2" height="8" fill="#5C3D24"></rect>
+            <rect x="6" y="1" width="2" height="2" fill="#5C3D24"></rect>
+            <rect x="10" y="1" width="2" height="2" fill="#5C3D24"></rect>
+          </svg>
+
+          <span class="hero-badge">
+            <span class="px-icon" data-px="sprout" aria-hidden="true"></span>
+            <span>ADHE NAUFAL</span>
+          </span>
+
+          <h1>Hello, I'm Adhe Naufal Putra Purnomo</h1>
+          <p class="tagline">
+            A software engineer exploring the art of intuitive design, one pixel at a time.
           </p>
-          <p>
-            I am currently in a learning phase, where every project I undertake is an opportunity to deepen my understanding
-            of Software Engineering, from conducting simple research and creating wireframes to building prototypes.
-            I am highly motivated to continue honing my skills and understanding user-friendly design.
-          </p>
-          <p>
-            I am very open to collaboration and constructive feedback. I want to continue testing new ideas and working
-            enthusiastically to create digital solutions that have a positive impact. Let's connect and learn together.
-          </p>
+          <div class="hero-buttons">
+            <a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf" class="btn-primary">Download CV</a>
+            <a href="#projects" class="btn-secondary">View Portfolio</a>
+            <a href="#contact" class="btn-secondary">Contact Me</a>
+          </div>
+
+          <!-- Pixel grass & flower patch (bottom-right corner) -->
+          <svg class="hero-grass" width="48" height="20" viewBox="0 0 24 10" fill="none" aria-hidden="true"
+            focusable="false">
+            <rect x="2" y="6" width="2" height="4" fill="#7A9A78"></rect>
+            <rect x="6" y="4" width="2" height="6" fill="#3D6B4F"></rect>
+            <rect x="10" y="5" width="2" height="5" fill="#7A9A78"></rect>
+            <rect x="14" y="6" width="2" height="4" fill="#3D6B4F"></rect>
+            <rect x="13" y="3" width="4" height="3" fill="#E8A07E"></rect>
+            <rect x="14" y="4" width="2" height="1" fill="#FDF4D7"></rect>
+            <rect x="20" y="7" width="2" height="3" fill="#7A9A78"></rect>
+          </svg>
         </div>
       </div>
     </div>
+    <a href="#about" class="hero-explore-cue" id="hero-explore-cue" aria-label="Explore World - scroll to About Me">
+      <svg class="hero-explore-arrow" width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"
+        focusable="false">
+        <rect x="2" y="1" width="8" height="2" fill="#5C3D24" />
+        <rect x="3" y="3" width="6" height="2" fill="#E5B53A" />
+        <rect x="4" y="5" width="4" height="2" fill="#E5B53A" />
+        <rect x="5" y="7" width="2" height="2" fill="#5C3D24" />
+      </svg>
+      <span>EXPLORE WORLD</span>
+    </a>
   </section>
 
-  <!-- ===== SKILLS ===== -->
-  <section id="skills" class="section skills-section">
-    <div class="container">
-      <div class="animate-on-scroll">
-        <h2 class="section-title">My Skills</h2>
+  <!-- ===== WAYFINDER PATH 16-BIT COUNTRYSIDE WORLD ===== -->
+  <div class="countryside-world">
+    <div class="stardew-breeze-wrap" id="stardew-breeze-wrap" aria-hidden="true"></div>
+    <div class="journey-rail">
+      <div class="journey-trailhead" aria-hidden="true"></div>
+      <div class="journey-marker" id="wayfinder-cat" role="button" tabindex="0"
+        aria-label="Interact with Wayfinder cat">
+        <span class="cat-speech-bubble" id="cat-speech-bubble" aria-live="polite">Meow! ♥</span>
       </div>
+      <div class="journey-finish" id="journey-finish" aria-hidden="true">
+        <span class="journey-finish-flag"></span>
+        <span class="journey-finish-tag">FINISH!</span>
+      </div>
+    </div>
+    <div class="journey-mobile-band" aria-hidden="true">
+      <div class="journey-mob-ground"></div>
+      <div class="journey-mob-landmarks">
+        <span class="mob-lm mob-lm-1" data-section="about"></span>
+        <span class="mob-lm mob-lm-2" data-section="skills"></span>
+        <span class="mob-lm mob-lm-3" data-section="projects"></span>
+        <span class="mob-lm mob-lm-4" data-section="experience"></span>
+        <span class="mob-lm mob-lm-5" data-section="contact"></span>
+        <span class="mob-finish-flag"></span>
+      </div>
+      <div class="journey-mob-cat">
+        <span class="mob-cat-bubble" id="mob-cat-bubble" aria-live="polite">Yeayy, Finish! ★</span>
+      </div>
+    </div>
 
-      <!-- Tools -->
-      <div class="skills-category">
-        <h3 class="category-title animate-on-scroll">Tools &amp; Software</h3>
-        <div class="tools-grid stagger-children">
-          <div class="tool-item stagger-item">
-            <img src="img/ISO_C++_Logo.svg.png" alt="C++" class="tool-logo">
-            <span>C++</span>
-          </div>
-          <div class="tool-item stagger-item">
-            <img src="img/2945099.webp" alt="Python" class="tool-logo">
-            <span>Python</span>
-          </div>
-          <div class="tool-item stagger-item">
-            <img src="img/javascript-logo-javascript-icon-transparent-free-png.webp" alt="JavaScript" class="tool-logo">
-            <span>JavaScript</span>
-          </div>
-          <div class="tool-item stagger-item">
-            <img src="img/mysql-5-logo-svg-vector.svg" alt="MySQL" class="tool-logo">
-            <span>MySQL</span>
-          </div>
-          <div class="tool-item stagger-item">
-            <img src="img/figma-logo-icon-figma-app-editable-transparent-background-premium-social-media-design-for-digital-download-free-png.webp" alt="Figma" class="tool-logo">
-            <span>Figma</span>
-          </div>
-          <div class="tool-item stagger-item">
-            <img src="img/HTML5_logo_and_wordmark.svg.png" alt="HTML" class="tool-logo">
-            <span>HTML</span>
-          </div>
-          <div class="tool-item stagger-item">
-            <img src="img/CSS3_logo_and_wordmark.svg.png" alt="CSS" class="tool-logo">
-            <span>CSS</span>
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section about-section garden-section">
+      <div class="container">
+        <div class="journal-sheet animate-on-scroll">
+          <div class="journal-margin-line" aria-hidden="true"></div>
+
+          <div class="journal-grid">
+            <div class="journal-main">
+              <div class="journal-badge-row">
+                <span class="section-badge section-badge-sage">
+                  <span class="px-icon" data-px="book" aria-hidden="true"></span>
+                  <span>Journal Entry No. 01 — About Me</span>
+                </span>
+                <svg width="36" height="16" viewBox="0 0 18 8" fill="none" aria-hidden="true">
+                  <rect x="4" y="3" width="10" height="4" fill="#E4EDE2"></rect>
+                  <rect x="6" y="1" width="6" height="2" fill="#E4EDE2"></rect>
+                  <rect x="2" y="5" width="14" height="2" fill="#7A9A78" fill-opacity="0.4"></rect>
+                </svg>
+              </div>
+
+              <h2 class="journal-title">About Me</h2>
+
+              <div class="about-content">
+                <p>
+                  As an active student at Binus University who wants to enter and focus on UI/UX Design,
+                  I believe that every digital interaction should feel natural and have its own uniqueness. With this
+                  portfolio,
+                  I want to show my journey in creating experiences that are not only visually appealing, but also
+                  consider the user aspect.
+                </p>
+                <p>
+                  I am currently in a learning phase, where every project I undertake is an opportunity to deepen my
+                  understanding
+                  of Software Engineering, from conducting simple research and creating wireframes to building
+                  prototypes.
+                  I am highly motivated to continue honing my skills and understanding user-friendly design.
+                </p>
+                <p>
+                  I am very open to collaboration and constructive feedback. I want to continue testing new ideas and
+                  working
+                  enthusiastically to create digital solutions that have a positive impact. Let's connect and learn
+                  together.
+                </p>
+              </div>
+            </div>
+
+            <div class="journal-side">
+              <!-- Profile Portrait (Hover/Tap to switch from real photo to 16-bit pixel art) -->
+              <figure class="about-profile-card" id="about-profile-card" tabindex="0"
+                aria-label="Profile portrait of Adhe Naufal (hover or tap for 16-bit portrait)">
+                <div class="about-profile-frame">
+                  <img src="img/profile-1.jpg" alt="Adhe Naufal photo"
+                    class="about-profile-img about-profile-img-primary" id="about-profile-img-1" width="960"
+                    height="960" loading="lazy" decoding="async">
+                  <img src="img/profile-2.jpg" alt="Adhe Naufal pixel art portrait"
+                    class="about-profile-img about-profile-img-hover" id="about-profile-img-2" width="960" height="960"
+                    decoding="async">
+                </div>
+                <div class="profile-sparkles" aria-hidden="true">
+                  <span class="profile-sparkle sp-tl"></span>
+                  <span class="profile-sparkle sp-tr"></span>
+                  <span class="profile-sparkle sp-br"></span>
+                </div>
+              </figure>
+
+              <!-- Pinned Kraft-Paper Quick Facts Note -->
+              <aside class="journal-facts" aria-label="Quick Facts">
+                <div class="journal-pin" aria-hidden="true"></div>
+                <h3 class="journal-facts-title">
+                  <span class="px-icon" data-px="pin" aria-hidden="true"></span>
+                  <span>Field Notes</span>
+                </h3>
+                <dl class="journal-facts-list">
+                  <div class="journal-fact-item">
+                    <dt class="font-mono">University</dt>
+                    <dd>Binus University</dd>
+                  </div>
+                  <div class="journal-fact-item">
+                    <dt class="font-mono">Focus</dt>
+                    <dd>UI/UX Design &amp; Software Engineering</dd>
+                  </div>
+                  <div class="journal-fact-item">
+                    <dt class="font-mono">Practice</dt>
+                    <dd>Research, Wireframing &amp; Prototyping</dd>
+                  </div>
+                  <div class="journal-fact-item">
+                    <dt class="font-mono">Collaboration</dt>
+                    <dd>Open to feedback &amp; new ideas</dd>
+                  </div>
+                </dl>
+              </aside>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- General Skills -->
-      <div class="skills-category">
-        <h3 class="category-title animate-on-scroll">General Skills</h3>
-        <div class="skills-grid stagger-children">
-          <div class="skill-card stagger-item">
-            <i class="fas fa-pencil-ruler"></i>
-            <h3>UI Design</h3>
-            <p>Creating an attractive and consistent interface</p>
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section skills-section garden-section">
+      <div class="container">
+        <div class="skills-header animate-on-scroll">
+          <div class="skills-header-copy">
+            <div class="skills-badge-row">
+              <span class="section-badge section-badge-sunflower">
+                <span class="px-icon" data-px="toolbox" aria-hidden="true"></span>
+                <span>Toolkit Inventory</span>
+              </span>
+              <svg width="20" height="20" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <rect x="4" y="5" width="2" height="4" fill="#7A5230"></rect>
+                <rect x="2" y="3" width="3" height="2" fill="#3D6B4F"></rect>
+                <rect x="5" y="2" width="3" height="2" fill="#7A9A78"></rect>
+              </svg>
+            </div>
+            <h2 class="skills-heading">My Skills</h2>
           </div>
-          <div class="skill-card stagger-item">
-            <i class="fas fa-users"></i>
-            <h3>UX Research</h3>
-            <p>Understanding user needs through in-depth research</p>
+
+          <!-- Subtle Pixel Mushroom & Fern Leaf Decoration -->
+          <svg class="skills-decor" width="72" height="32" viewBox="0 0 36 16" fill="none" aria-hidden="true">
+            <rect x="4" y="12" width="2" height="4" fill="#3D6B4F"></rect>
+            <rect x="2" y="10" width="2" height="6" fill="#7A9A78"></rect>
+            <rect x="6" y="9" width="2" height="7" fill="#7A9A78"></rect>
+            <rect x="14" y="10" width="4" height="6" fill="#FAF5E8"></rect>
+            <rect x="14" y="10" width="4" height="2" fill="#D2C5AE"></rect>
+            <rect x="11" y="6" width="10" height="4" fill="#C46A4D"></rect>
+            <rect x="13" y="4" width="6" height="2" fill="#C46A4D"></rect>
+            <rect x="13" y="7" width="2" height="2" fill="#FAF5E8"></rect>
+            <rect x="18" y="6" width="2" height="2" fill="#FAF5E8"></rect>
+            <rect x="26" y="12" width="2" height="4" fill="#3D6B4F"></rect>
+            <rect x="29" y="11" width="2" height="5" fill="#7A9A78"></rect>
+            <rect x="28" y="8" width="4" height="3" fill="#E5B53A"></rect>
+            <rect x="29" y="9" width="2" height="1" fill="#7A5230"></rect>
+          </svg>
+        </div>
+
+        <!-- Wooden Inventory Board Container -->
+        <div class="inventory-board">
+          <!-- Tools & Software -->
+          <div class="inventory-panel inventory-panel-sage skills-category">
+            <div class="inventory-panel-header animate-on-scroll">
+              <div class="inventory-panel-title">
+                <span class="px-icon" data-px="wrench" aria-hidden="true"></span>
+                <h3 class="category-title">Tools &amp; Software</h3>
+              </div>
+              <span class="inventory-count font-mono">07</span>
+            </div>
+            <div class="tools-grid stagger-children">
+              <div class="tool-item stagger-item">
+                <img src="img/ISO_C++_Logo.svg.png" alt="C++" class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">C++</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/2945099.webp" alt="Python" class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">Python</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/javascript-logo-javascript-icon-transparent-free-png.webp" alt="JavaScript"
+                  class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">JavaScript</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/mysql-5-logo-svg-vector.svg" alt="MySQL" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">MySQL</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img
+                  src="img/figma-logo-icon-figma-app-editable-transparent-background-premium-social-media-design-for-digital-download-free-png.webp"
+                  alt="Figma" class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">Figma</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/HTML5_logo_and_wordmark.svg.png" alt="HTML" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">HTML</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/CSS3_logo_and_wordmark.svg.png" alt="CSS" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">CSS</span>
+              </div>
+            </div>
           </div>
-          <div class="skill-card stagger-item">
-            <i class="fas fa-sitemap"></i>
-            <h3>Wireframing</h3>
-            <p>Creating an optimal application structure and flow</p>
-          </div>
-          <div class="skill-card stagger-item">
-            <i class="fas fa-palette"></i>
-            <h3>Visual Design</h3>
-            <p>Developing a strong visual identity</p>
-          </div>
-          <div class="skill-card stagger-item">
-            <i class="fas fa-mobile-alt"></i>
-            <h3>Responsive Design</h3>
-            <p>Creating optimal designs across all devices</p>
-          </div>
-          <div class="skill-card stagger-item">
-            <i class="fas fa-code"></i>
-            <h3>Frontend Basics</h3>
-            <p>Understanding HTML, CSS, and JavaScript for collaboration</p>
+
+          <!-- General Skills -->
+          <div class="inventory-panel inventory-panel-peach skills-category">
+            <div class="inventory-panel-header animate-on-scroll">
+              <div class="inventory-panel-title">
+                <span class="px-icon" data-px="grid" aria-hidden="true"></span>
+                <h3 class="category-title">General Skills</h3>
+              </div>
+              <span class="inventory-count font-mono">06</span>
+            </div>
+            <div class="skills-grid stagger-children">
+              <div class="skill-card stagger-item">
+                <span class="px-icon" data-px="pencil-ruler" aria-hidden="true"></span>
+                <h3>UI Design</h3>
+                <p>Creating an attractive and consistent interface</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <span class="px-icon" data-px="users" aria-hidden="true"></span>
+                <h3>UX Research</h3>
+                <p>Understanding user needs through in-depth research</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <span class="px-icon" data-px="sitemap" aria-hidden="true"></span>
+                <h3>Wireframing</h3>
+                <p>Creating an optimal application structure and flow</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <span class="px-icon" data-px="palette" aria-hidden="true"></span>
+                <h3>Visual Design</h3>
+                <p>Developing a strong visual identity</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <span class="px-icon" data-px="mobile" aria-hidden="true"></span>
+                <h3>Responsive Design</h3>
+                <p>Creating optimal designs across all devices</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <span class="px-icon" data-px="code" aria-hidden="true"></span>
+                <h3>Frontend Basics</h3>
+                <p>Understanding HTML, CSS, and JavaScript for collaboration</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== PROJECTS ===== -->
-  <section id="projects" class="section projects">
-    <div class="container">
-      <div class="animate-on-scroll">
-        <h2 class="section-title">My Project</h2>
-      </div>
-      <div class="projects-grid stagger-children" id="projects-grid">
-        <!-- Rendered by main.js -->
-      </div>
-    </div>
-  </section>
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section projects garden-section">
+      <div class="container">
+        <div class="projects-header animate-on-scroll">
+          <div class="projects-header-copy">
+            <span class="section-badge section-badge-terracotta">
+              <span class="px-icon" data-px="grid" aria-hidden="true"></span>
+              <span>Selected Work</span>
+            </span>
+            <h2 class="projects-heading">My Projects</h2>
+          </div>
 
-  <!-- ===== EXPERIENCE ===== -->
-  <section id="experience" class="section">
-    <div class="container">
-      <div class="animate-on-scroll">
-        <h2 class="section-title"><i class="fas fa-briefcase"></i> Experience</h2>
-      </div>
-      <div class="experience-list" id="experience-list">
-        <!-- Rendered by main.js -->
-      </div>
-    </div>
-  </section>
+          <!-- Balanced Countryside Pixel Vignette -->
+          <div class="projects-vignette" aria-hidden="true">
+            <svg width="64" height="40" viewBox="0 0 32 20" fill="none">
+              <rect x="4" y="3" width="3" height="3" fill="#E5B53A"></rect>
+              <rect x="9" y="3" width="3" height="3" fill="#E5B53A"></rect>
+              <rect x="7" y="4" width="2" height="4" fill="#5C3D24"></rect>
+              <rect x="5" y="6" width="2" height="2" fill="#E8A07E"></rect>
+              <rect x="9" y="6" width="2" height="2" fill="#E8A07E"></rect>
+              <rect x="16" y="13" width="2" height="6" fill="#3D6B4F"></rect>
+              <rect x="15" y="10" width="4" height="3" fill="#C46A4D"></rect>
+              <rect x="16" y="11" width="2" height="1" fill="#FDF4D7"></rect>
+              <rect x="23" y="14" width="2" height="5" fill="#7A9A78"></rect>
+              <rect x="22" y="11" width="4" height="3" fill="#6CA6CD"></rect>
+              <rect x="23" y="12" width="2" height="1" fill="#FAF5E8"></rect>
+              <rect x="2" y="17" width="28" height="2" fill="#7A9A78"></rect>
+            </svg>
+            <div class="projects-vignette-meta">
+              <span class="projects-vignette-count">08 Builds</span>
+              <span class="font-mono projects-vignette-sub">Web &amp; UI Craft</span>
+            </div>
+          </div>
+        </div>
 
-  <!-- ===== CONTACT ===== -->
-  <section id="contact" class="section contact">
-    <div class="container">
-      <div class="animate-on-scroll">
-        <h2 class="section-title">Contact Me</h2>
+        <div class="projects-filter-bar animate-on-scroll" id="projects-filter-bar" role="tablist"
+          aria-label="Filter projects by category">
+          <button type="button" class="project-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+            <span>All Builds</span>
+            <span class="filter-count" id="filter-count-all">08</span>
+          </button>
+          <button type="button" class="project-filter-btn" data-filter="uiux" role="tab" aria-selected="false">
+            <span>UI/UX Design</span>
+            <span class="filter-count" id="filter-count-uiux">05</span>
+          </button>
+          <button type="button" class="project-filter-btn" data-filter="web" role="tab" aria-selected="false">
+            <span>Web &amp; Dev</span>
+            <span class="filter-count" id="filter-count-web">06</span>
+          </button>
+        </div>
+
+        <div class="projects-grid stagger-children" id="projects-grid">
+          <!-- Rendered by main.js -->
+        </div>
       </div>
-      <div class="contact-intro">
-        <h3 class="contact-subtitle">Let's Connect!</h3>
-        <p class="contact-description">
-          I'm always excited to discuss new projects, creative ideas, or opportunities to be part of your vision.
-          Feel free to reach out through any of the platforms below!
-        </p>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="section experience-section garden-section">
+      <div class="container">
+        <div class="experience-header animate-on-scroll">
+          <span class="section-badge section-badge-peach">
+            <span class="px-icon" data-px="feather" aria-hidden="true"></span>
+            <span>Field Journal</span>
+          </span>
+          <h2 class="experience-heading">Experience</h2>
+        </div>
+        <div class="experience-list" id="experience-list">
+          <!-- Rendered by main.js -->
+        </div>
       </div>
-      <div class="contact-grid stagger-children">
-        <a href="https://www.linkedin.com/in/adhe-naufal-putra-p-b98b92385/" target="_blank" rel="noreferrer" class="contact-card stagger-item">
-          <div class="contact-card-icon linkedin"><i class="fab fa-linkedin"></i></div>
-          <h4>LinkedIn</h4>
-          <p>Connect professionally</p>
-          <span class="contact-card-link">View Profile →</span>
-        </a>
-        <a href="https://github.com/AdhNaufall" target="_blank" rel="noreferrer" class="contact-card stagger-item">
-          <div class="contact-card-icon github"><i class="fab fa-github"></i></div>
-          <h4>GitHub</h4>
-          <p>Check out my code</p>
-          <span class="contact-card-link">View Repository →</span>
-        </a>
-        <a href="https://www.instagram.com/adhnaufall/" target="_blank" rel="noreferrer" class="contact-card stagger-item">
-          <div class="contact-card-icon instagram"><i class="fab fa-instagram"></i></div>
-          <h4>Instagram</h4>
-          <p>Follow my journey</p>
-          <span class="contact-card-link">Follow Me →</span>
-        </a>
-        <a href="#" class="contact-card stagger-item" id="email-card">
-          <div class="contact-card-icon email"><i class="fas fa-envelope"></i></div>
-          <h4>Email</h4>
-          <p>adhenaufalpp@gmail.com</p>
-          <span class="contact-card-link">Send Email →</span>
-        </a>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section contact garden-section">
+      <div class="container">
+        <div class="postcard">
+          <!-- Airmail / Postcard Top Trim -->
+          <div class="airmail-trim" aria-hidden="true">
+            <span class="trim-terracotta"></span><span class="trim-cream"></span>
+            <span class="trim-sky"></span><span class="trim-cream"></span>
+            <span class="trim-terracotta"></span><span class="trim-cream"></span>
+            <span class="trim-sky"></span><span class="trim-cream"></span>
+            <span class="trim-terracotta"></span><span class="trim-cream"></span>
+            <span class="trim-sky"></span><span class="trim-cream"></span>
+          </div>
+
+          <div class="postcard-body">
+            <div class="contact-intro animate-on-scroll">
+              <div class="postcard-top-row">
+                <span class="section-badge section-badge-terracotta">
+                  <span class="px-icon" data-px="mail" aria-hidden="true"></span>
+                  <span>Village Post Office</span>
+                </span>
+                <!-- Cozy Pixel Mailbox Illustration -->
+                <svg width="36" height="36" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <rect x="8" y="10" width="2" height="7" fill="#5C3D24"></rect>
+                  <rect x="6" y="16" width="6" height="2" fill="#7A9A78"></rect>
+                  <rect x="4" y="5" width="10" height="5" fill="#C46A4D"></rect>
+                  <rect x="5" y="4" width="8" height="1" fill="#C46A4D"></rect>
+                  <rect x="12" y="2" width="1" height="4" fill="#E5B53A"></rect>
+                  <rect x="13" y="2" width="2" height="2" fill="#E5B53A"></rect>
+                  <rect x="5" y="6" width="3" height="2" fill="#FAF5E8"></rect>
+                </svg>
+              </div>
+              <h2 class="contact-heading">Contact Me</h2>
+              <h3 class="contact-subtitle">Let's Connect!</h3>
+              <p class="contact-description">
+                I'm always excited to discuss new projects, creative ideas, or opportunities to be part of your vision.
+                Feel free to reach out through any of the platforms below!
+              </p>
+            </div>
+
+            <div class="contact-grid stagger-children">
+              <a href="https://www.linkedin.com/in/adhe-naufal-putra-p-b98b92385/" target="_blank" rel="noreferrer"
+                class="contact-card stagger-item">
+                <div class="contact-card-icon linkedin"><span class="px-icon" data-px="linkedin"
+                    aria-hidden="true"></span></div>
+                <h4>LinkedIn</h4>
+                <p>Connect professionally</p>
+                <span class="contact-card-link">View Profile →</span>
+              </a>
+              <a href="https://github.com/AdhNaufall" target="_blank" rel="noreferrer"
+                class="contact-card stagger-item">
+                <div class="contact-card-icon github"><span class="px-icon" data-px="github" aria-hidden="true"></span>
+                </div>
+                <h4>GitHub</h4>
+                <p>Check out my code</p>
+                <span class="contact-card-link">View Repository →</span>
+              </a>
+              <a href="https://www.instagram.com/adhnaufall/" target="_blank" rel="noreferrer"
+                class="contact-card stagger-item">
+                <div class="contact-card-icon instagram"><span class="px-icon" data-px="instagram"
+                    aria-hidden="true"></span></div>
+                <h4>Instagram</h4>
+                <p>Follow my journey</p>
+                <span class="contact-card-link">Follow Me →</span>
+              </a>
+              <a href="#" class="contact-card stagger-item" id="email-card">
+                <div class="contact-card-icon email"><span class="px-icon" data-px="mail" aria-hidden="true"></span>
+                </div>
+                <h4>Email</h4>
+                <p>adhenaufalpp@gmail.com</p>
+                <span class="contact-card-link">Send Email →</span>
+              </a>
+            </div>
+
+            <div class="contact-cta animate-on-scroll">
+              <div class="cta-content">
+                <h3>Ready to Start a Project?</h3>
+                <p>Let's create something amazing together. I'm available for freelance work and collaboration.</p>
+                <div class="cta-buttons">
+                  <a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf" class="btn-primary">
+                    <span class="px-icon" data-px="download" aria-hidden="true"></span> Download CV
+                  </a>
+                  <a href="#projects" class="btn-secondary">View My Work</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="contact-cta animate-on-scroll">
-        <div class="cta-content">
-          <h3>Ready to Start a Project?</h3>
-          <p>Let's create something amazing together. I'm available for freelance work and collaboration.</p>
-          <div class="cta-buttons">
-            <a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf" class="btn-primary">
-              <i class="fas fa-download"></i> Download CV
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <!-- 16-bit Pixel Meadow Village Strip -->
+      <div class="footer-meadow-strip" aria-hidden="true">
+        <div class="footer-meadow-inner">
+          <img class="footer-diorama footer-diorama-left" src="img/journey/footer-village-left.svg" width="84"
+            height="48" alt="" decoding="async" />
+          <span class="footer-firefly ff-1" aria-hidden="true"></span>
+          <span class="footer-firefly ff-2" aria-hidden="true"></span>
+          <span class="footer-firefly ff-3" aria-hidden="true"></span>
+          <span class="footer-bee" aria-hidden="true"></span>
+          <div class="footer-cottage-wrap">
+            <span class="chimney-puff puff-1" aria-hidden="true"></span>
+            <span class="chimney-puff puff-2" aria-hidden="true"></span>
+            <span class="chimney-puff puff-3" aria-hidden="true"></span>
+            <img class="footer-diorama footer-diorama-right" src="img/journey/footer-village-right.svg" width="84"
+              height="48" alt="" decoding="async" />
+          </div>
+        </div>
+        <div class="footer-turf-ledge"></div>
+      </div>
+
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-title">Adhe Naufal Portfolio</span>
+          <p class="footer-copy">
+            © <span id="footer-year"></span> Adhe Naufal Putra Purnomo. All rights reserved.
+          </p>
+        </div>
+        <div class="footer-right">
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/adhe-naufal-putra-p-b98b92385/" target="_blank" rel="noreferrer"
+              aria-label="LinkedIn">
+              <span class="px-icon" data-px="linkedin" aria-hidden="true"></span>
             </a>
-            <a href="#projects" class="btn-secondary">View My Work</a>
+            <a href="https://github.com/AdhNaufall" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <span class="px-icon" data-px="github" aria-hidden="true"></span>
+            </a>
+            <a href="https://www.instagram.com/adhnaufall/" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <span class="px-icon" data-px="instagram" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="footer-quick-links">
+            <a href="#home">Back to Top</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/adhe-naufal-putra-p-b98b92385/" target="_blank" rel="noreferrer">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="https://github.com/AdhNaufall" target="_blank" rel="noreferrer">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://www.instagram.com/adhnaufall/" target="_blank" rel="noreferrer">
-          <i class="fab fa-instagram"></i>
-        </a>
-      </div>
-      <p style="margin-top:1rem;opacity:0.8;font-size:0.9rem;">
-        © <span id="footer-year"></span> Adhe Naufal Putra Purnomo. All rights reserved.
-      </p>
+    <!-- Compact 16-Bit World Explorer Controls & Toast -->
+    <div class="stardew-world-hud" id="stardew-world-hud" aria-label="World atmosphere controls">
+      <button type="button" class="hud-btn hud-breeze-btn" id="breeze-toggle-btn" title="16-bit Falling Leaves: Lush"
+        aria-label="Cycle 16-bit falling leaves breeze (Lush, Soft, Still)" aria-pressed="true">
+        <span class="px-icon" data-px="sprout" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="hud-btn hud-top-btn" id="scroll-top-btn" title="Back to top"
+        aria-label="Back to top">
+        <span class="px-icon" data-px="arrow-up" aria-hidden="true"></span>
+      </button>
     </div>
-  </footer>
+    <div class="stardew-toast" id="stardew-toast" role="status" aria-live="polite"></div>
+  </div><!-- /.countryside-world -->
 
+  <script src="js/pixel-icons.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/journey.js"></script>
 </body>
+
 </html>

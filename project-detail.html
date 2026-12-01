@@ -1,23 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Detail – Adhe Naufal Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Work+Sans:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="project-details.css">
 </head>
-<body>
-  <!-- Clean Neo-Brutalist Background is inherited from body in styles.css -->
+
+<body class="project-detail-page">
 
   <!-- ===== HEADER ===== -->
   <header class="header" id="header">
     <div class="nav-container">
-      <a href="index.html" class="logo">Adhe Naufal Portfolio</a>
+      <a href="index.html" class="logo">
+        <!-- 16-bit pixel sprout mark -->
+        <svg class="logo-mark" width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+          focusable="false">
+          <rect x="7" y="9" width="2" height="5" fill="#7A5230"></rect>
+          <rect x="5" y="13" width="6" height="2" fill="#5C3D24"></rect>
+          <rect x="4" y="5" width="3" height="2" fill="#3D6B4F"></rect>
+          <rect x="3" y="4" width="3" height="2" fill="#7A9A78"></rect>
+          <rect x="9" y="5" width="3" height="2" fill="#3D6B4F"></rect>
+          <rect x="10" y="4" width="3" height="2" fill="#7A9A78"></rect>
+          <rect x="7" y="7" width="2" height="2" fill="#3D6B4F"></rect>
+        </svg>
+        <span class="logo-text">Adhe Naufal Portfolio</span>
+      </a>
       <nav>
         <ul class="nav-links" id="nav-links">
           <li><a href="index.html#home">Home</a></li>
@@ -29,41 +44,117 @@
           <li><a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf">Download CV</a></li>
         </ul>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-          <i class="fas fa-bars" id="menu-icon"></i>
+          <span class="px-icon" id="menu-icon" data-px="bars" aria-hidden="true"></span>
         </button>
       </nav>
+    </div>
+    <div class="header-progress-track" aria-hidden="true">
+      <div class="header-progress-bar" id="header-progress-bar"></div>
     </div>
   </header>
 
   <!-- ===== PROJECT DETAIL CONTENT ===== -->
-  <main class="project-detail-container animate-fade-in" id="project-detail-container">
-    <!-- Rendered by project-detail.js -->
-    <div style="text-align:center; padding: 8rem 2rem;">
-      <p style="color: var(--text-muted);">Loading...</p>
+  <div class="countryside-world detail-world">
+    <div class="stardew-breeze-wrap" id="stardew-breeze-wrap" aria-hidden="true"></div>
+    <div class="journey-rail detail-journey-rail">
+      <div class="journey-trailhead" aria-hidden="true"></div>
+      <div class="journey-marker" id="wayfinder-cat" role="button" tabindex="0"
+        aria-label="Interact with Wayfinder cat">
+        <span class="cat-speech-bubble" id="cat-speech-bubble" aria-live="polite">Meow! ♥</span>
+      </div>
+      <div class="journey-finish" id="journey-finish" aria-hidden="true">
+        <span class="journey-finish-flag"></span>
+        <span class="journey-finish-tag">FINISH!</span>
+      </div>
     </div>
-  </main>
+    <div class="journey-mobile-band" aria-hidden="true">
+      <div class="journey-mob-ground"></div>
+      <div class="journey-mob-landmarks">
+        <span class="mob-lm mob-lm-1"></span>
+        <span class="mob-lm mob-lm-2"></span>
+        <span class="mob-lm mob-lm-3"></span>
+        <span class="mob-lm mob-lm-4"></span>
+        <span class="mob-lm mob-lm-5"></span>
+        <span class="mob-finish-flag"></span>
+      </div>
+      <div class="journey-mob-cat">
+        <span class="mob-cat-bubble" id="mob-cat-bubble" aria-live="polite">Yeayy, Finish! ★</span>
+      </div>
+    </div>
+
+    <div class="detail-top-bar">
+      <a href="index.html#projects" class="back-to-projects">
+        <span class="px-icon" data-px="arrow-left" aria-hidden="true"></span>
+        <span>Back to Projects</span>
+      </a>
+    </div>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="container">
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/adhe-naufal-putra-p-b98b92385/" target="_blank" rel="noreferrer">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="https://github.com/AdhNaufall" target="_blank" rel="noreferrer">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://www.instagram.com/adhnaufall/" target="_blank" rel="noreferrer">
-          <i class="fab fa-instagram"></i>
-        </a>
+    <!-- 16-bit Pixel Meadow Village Strip -->
+    <div class="footer-meadow-strip" aria-hidden="true">
+      <div class="footer-meadow-inner">
+        <img class="footer-diorama footer-diorama-left" src="img/journey/footer-village-left.svg" width="84" height="48" alt="" decoding="async" />
+        <span class="footer-firefly ff-1" aria-hidden="true"></span>
+        <span class="footer-firefly ff-2" aria-hidden="true"></span>
+        <span class="footer-firefly ff-3" aria-hidden="true"></span>
+        <span class="footer-bee" aria-hidden="true"></span>
+        <div class="footer-cottage-wrap">
+          <span class="chimney-puff puff-1" aria-hidden="true"></span>
+          <span class="chimney-puff puff-2" aria-hidden="true"></span>
+          <span class="chimney-puff puff-3" aria-hidden="true"></span>
+          <img class="footer-diorama footer-diorama-right" src="img/journey/footer-village-right.svg" width="84" height="48" alt="" decoding="async" />
+        </div>
+        <div class="footer-turf-ledge"></div>
       </div>
-      <p style="margin-top:1rem;opacity:0.8;font-size:0.9rem;">
-        © <span id="footer-year"></span> Adhe Naufal Putra Purnomo. All rights reserved.
-      </p>
-    </div>
-  </footer>
 
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-title">Adhe Naufal Portfolio</span>
+          <p class="footer-copy">
+            © <span id="footer-year"></span> Adhe Naufal Putra Purnomo. All rights reserved.
+          </p>
+        </div>
+        <div class="footer-right">
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/adhe-naufal-putra-p-b98b92385/" target="_blank" rel="noreferrer"
+              aria-label="LinkedIn">
+              <span class="px-icon" data-px="linkedin" aria-hidden="true"></span>
+            </a>
+            <a href="https://github.com/AdhNaufall" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <span class="px-icon" data-px="github" aria-hidden="true"></span>
+            </a>
+            <a href="https://www.instagram.com/adhnaufall/" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <span class="px-icon" data-px="instagram" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="footer-quick-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Compact 16-Bit World Explorer Controls & Toast -->
+    <div class="stardew-world-hud is-visible" id="stardew-world-hud" aria-label="World atmosphere controls">
+      <button type="button" class="hud-btn hud-breeze-btn" id="breeze-toggle-btn" title="16-bit Falling Leaves: Lush"
+        aria-label="Cycle 16-bit falling leaves breeze (Lush, Soft, Still)" aria-pressed="true">
+        <span class="px-icon" data-px="sprout" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="hud-btn hud-top-btn" id="scroll-top-btn" title="Back to top"
+        aria-label="Back to top">
+        <span class="px-icon" data-px="arrow-up" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="stardew-toast" id="stardew-toast" role="status" aria-live="polite"></div>
+  </div><!-- /.countryside-world -->
+
+  <script src="js/pixel-icons.js"></script>
   <script src="js/data.js"></script>
   <script src="js/project-detail.js"></script>
+  <script src="js/journey.js"></script>
 </body>
+
 </html>
