@@ -7,8 +7,14 @@
     if (header) header.classList.toggle('scrolled', window.scrollY > 100);
     if (progressBar) {
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
-      progressBar.style.width = pct.toFixed(1) + '%';
+      const ratio = Math.min(1, Math.max(0, window.scrollY / docH));
+      const trackW = (progressBar.parentElement && progressBar.parentElement.clientWidth) || window.innerWidth || 1440;
+      const cellPx = 12;
+      const totalCells = Math.max(8, Math.floor(trackW / cellPx));
+      const filledCells = ratio >= 0.995
+        ? totalCells
+        : (ratio > 0 ? Math.max(1, Math.round(ratio * totalCells)) : 0);
+      progressBar.style.width = filledCells >= totalCells ? '100%' : `${filledCells * cellPx}px`;
     }
   }
 
@@ -68,6 +74,11 @@
   // Fallback 2: check sessionStorage if cleanUrls or local server stripped the query string
   if (!id) {
     id = sessionStorage.getItem('selectedProjectId');
+  }
+
+  // Fallback 3: default to first project if navigated directly with no ID
+  if (!id && typeof projectsList !== 'undefined' && projectsList.length > 0) {
+    id = projectsList[0].id;
   }
 
   const project = projectsData[id];
