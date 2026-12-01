@@ -197,7 +197,6 @@ function createSlider(containerEl, images, folder) {
   projectsList.forEach((project, i) => {
     const card = document.createElement('article');
     card.className = 'project-card stagger-item';
-    card.setAttribute('data-categories', (project.categories || []).join(','));
 
     // Pixel window frame (Stitch aesthetic)
     const windowFrame = document.createElement('div');
@@ -272,46 +271,6 @@ function createSlider(containerEl, images, folder) {
   const countEl = document.querySelector('.projects-vignette-count');
   if (countEl) {
     countEl.textContent = `${String(projectsList.length).padStart(2, '0')} Builds`;
-  }
-
-  // Category filter tabs logic
-  const filterBar = document.getElementById('projects-filter-bar');
-  if (filterBar) {
-    const countAll = document.getElementById('filter-count-all');
-    const countUiux = document.getElementById('filter-count-uiux');
-    const countWeb = document.getElementById('filter-count-web');
-    if (countAll) countAll.textContent = String(projectsList.length).padStart(2, '0');
-    if (countUiux) countUiux.textContent = String(projectsList.filter((p) => (p.categories || []).includes('uiux')).length).padStart(2, '0');
-    if (countWeb) countWeb.textContent = String(projectsList.filter((p) => (p.categories || []).includes('web')).length).padStart(2, '0');
-
-    const buttons = Array.from(filterBar.querySelectorAll('.project-filter-btn'));
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selected = btn.getAttribute('data-filter') || 'all';
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-
-        let shownCount = 0;
-        Array.from(grid.querySelectorAll('.project-card')).forEach((card) => {
-          const cats = (card.getAttribute('data-categories') || '').split(',').filter(Boolean);
-          const match = selected === 'all' || cats.includes(selected);
-          card.hidden = !match;
-          card.classList.toggle('is-filtered-out', !match);
-          if (match) {
-            card.classList.add('visible');
-            shownCount += 1;
-          }
-        });
-
-        if (countEl) {
-          countEl.textContent = `${String(shownCount).padStart(2, '0')} Builds`;
-        }
-        window.dispatchEvent(new Event('resize'));
-      });
-    });
   }
 })();
 
