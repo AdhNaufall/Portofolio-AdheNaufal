@@ -4792,6 +4792,10 @@ h6 {
 }
 
 @media (max-width: 1199px) {
+  .header-progress-track {
+    display: none;
+  }
+
   .detail-world .detail-top-bar {
     padding-top: calc(64px + 2.25rem);
   }
