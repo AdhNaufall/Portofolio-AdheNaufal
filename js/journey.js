@@ -10,17 +10,96 @@
   const world = document.querySelector('.countryside-world');
   if (!world) return;
 
+  const rail = document.querySelector('.journey-rail');
   const marker = document.querySelector('.journey-marker');
   const finishGate = document.getElementById('journey-finish');
   const mobBand = document.querySelector('.journey-mobile-band');
   const mobCat = document.querySelector('.journey-mob-cat');
   const mobCatBubble = document.getElementById('mob-cat-bubble');
   const mobLandmarks = Array.from(document.querySelectorAll('.mob-lm'));
+  const hudZonePill = document.getElementById('hud-zone-pill');
+  const hudZoneLabel = hudZonePill ? hudZonePill.querySelector('.hud-zone-label') : null;
   const catBubble = document.getElementById('cat-speech-bubble');
 
   let catSpeakTimer = 0;
   let mobBubbleTimer = 0;
+  let zoneGreetTimer = 0;
+  let zoneSwapTimer = 0;
   let hasCelebratedFinish = false;
+  let lastSyncedZone = '';
+  let lastGreetedZone = '';
+  let hasDoneInitialZoneSync = false;
+  let lastBuiltRailHeight = 0;
+
+  const ROADSIDE_VILLAGE_ITEMS = [
+    { src: 'img/journey/roadside-cottage-terra.svg', kind: 'cottage-terra', smoke: true },
+    { src: 'img/journey/roadside-orchard-pond.svg', kind: 'orchard-pond' },
+    { src: 'img/journey/roadside-windmill.svg', kind: 'windmill' },
+    { src: 'img/journey/roadside-cottage-blue.svg', kind: 'cottage-blue', smoke: true },
+    { src: 'img/journey/roadside-greenhouse.svg', kind: 'greenhouse' },
+    { src: 'img/journey/roadside-tulip-farm.svg', kind: 'tulip-farm' },
+  ];
+
+  function ensureRoadsideVillage() {
+    if (!rail) return [];
+    let layer = document.getElementById('roadside-village-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'roadside-village-layer';
+      layer.className = 'roadside-village-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      rail.insertBefore(layer, rail.firstChild);
+    }
+
+    const railH = rail.clientHeight || 0;
+    if (railH < 320) return [];
+    if (layer.children.length > 0 && Math.abs(railH - lastBuiltRailHeight) < 80) {
+      return Array.from(layer.children);
+    }
+
+    lastBuiltRailHeight = railH;
+    layer.innerHTML = '';
+    const startY = 240;
+    const endY = Math.max(startY, railH - 220);
+    const stepY = 1400;
+    const frag = document.createDocumentFragment();
+    let idx = 0;
+
+    for (let y = startY; y <= endY; y += stepY) {
+      const spec = ROADSIDE_VILLAGE_ITEMS[idx % ROADSIDE_VILLAGE_ITEMS.length];
+      const item = document.createElement('div');
+      const side = idx % 2 === 0 ? 'is-left' : 'is-right';
+      const staggerX = ((idx % 3) - 1) * 3;
+      item.className = `roadside-landmark ${side}`;
+      item.setAttribute('data-kind', spec.kind);
+      item.setAttribute('data-passed', 'false');
+      item.style.top = `${Math.round(y)}px`;
+      if (staggerX !== 0) {
+        item.style.marginTop = `${staggerX * 4}px`;
+      }
+
+      if (spec.smoke) {
+        const puff = document.createElement('span');
+        puff.className = 'roadside-smoke';
+        item.appendChild(puff);
+      }
+
+      const img = document.createElement('img');
+      img.src = spec.src;
+      img.width = 60;
+      img.height = 54;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      item.appendChild(img);
+
+      frag.appendChild(item);
+      idx += 1;
+    }
+
+    layer.appendChild(frag);
+    return Array.from(layer.children);
+  }
 
   function syncFinishCelebration(isAtBottom) {
     if (finishGate) finishGate.classList.toggle('is-finished', isAtBottom);
@@ -124,7 +203,14 @@
         const lit = isAtEnd || rect.top <= markerTop + 120;
         item.setAttribute('data-lit', lit ? 'true' : 'false');
       }
+      const villageItems = ensureRoadsideVillage();
+      for (const v of villageItems) {
+        const vRect = v.getBoundingClientRect();
+        const vPassed = isAtEnd || vRect.top <= markerTop + 42;
+        v.setAttribute('data-passed', vPassed ? 'true' : 'false');
+      }
       syncFinishCelebration(isAtEnd);
+      syncActiveZoneUI(isAtEnd);
       if (marker) marker.classList.toggle('is-stepping', stepOn);
       if (mobCat) mobCat.classList.remove('is-stepping');
       if (mobBand) mobBand.classList.remove('is-visible');
@@ -175,6 +261,7 @@
       item.setAttribute('data-lit', lit ? 'true' : 'false');
     }
     syncFinishCelebration(isAtEndMob);
+    syncActiveZoneUI(isAtEndMob);
   }
 
   function schedule() {
@@ -197,6 +284,22 @@
   let catClickStep = 0;
   let catPetCount = 0;
   let lastZone = '';
+  const ZONE_LABELS = {
+    hero: 'Zone \u00b7 Village Cafe',
+    about: 'Zone \u00b7 About Me',
+    skills: 'Zone \u00b7 Skills Chest',
+    projects: 'Zone \u00b7 Projects',
+    experience: 'Zone \u00b7 Field Journal',
+    contact: 'Zone \u00b7 Post Office',
+    detail: 'Zone \u00b7 Project Build',
+  };
+  const ZONE_ARRIVE_QUOTES = {
+    about: 'About Me! Tip: Tap Photo!',
+    skills: 'Checking Tools Chest!',
+    projects: '08 Quests Ahead!',
+    experience: 'Reading Field Journal!',
+    contact: "Let's Connect! \u2665",
+  };
   const ZONE_QUOTES = {
     hero: ['Meow! \u2665', 'Ready to Explore!', 'Scroll Down to Begin!'],
     about: ['Meow! \u2665', 'Reading About Me!', 'Tip: Hover Portrait!'],
@@ -221,6 +324,54 @@
       if (top <= vh * 0.55) activeId = id;
     }
     return activeId;
+  }
+
+  function showZoneGreeting(zone) {
+    if (!catBubble) return;
+    if ((window.innerWidth || 0) < 1200) return;
+    if (hasCelebratedFinish || catBubble.classList.contains('is-celebrating')) return;
+    const msg = ZONE_ARRIVE_QUOTES[zone];
+    if (!msg) return;
+    lastGreetedZone = zone;
+    catBubble.textContent = msg;
+    catBubble.classList.add('is-speaking');
+    window.clearTimeout(catSpeakTimer);
+    catSpeakTimer = window.setTimeout(() => {
+      catBubble.classList.remove('is-speaking');
+    }, 2200);
+  }
+
+  function syncActiveZoneUI(isAtEnd) {
+    const zone = isAtEnd ? 'contact' : getActiveZone();
+    if (hudZonePill && hudZoneLabel) {
+      hudZonePill.setAttribute('data-zone', zone);
+      hudZoneLabel.textContent = ZONE_LABELS[zone] || ZONE_LABELS.about;
+    }
+    if (zone === lastSyncedZone) return;
+    const prevZone = lastSyncedZone;
+    lastSyncedZone = zone;
+
+    if (hudZonePill && prevZone) {
+      hudZonePill.classList.remove('is-changing');
+      void hudZonePill.offsetWidth;
+      hudZonePill.classList.add('is-changing');
+      window.clearTimeout(zoneSwapTimer);
+      zoneSwapTimer = window.setTimeout(() => hudZonePill.classList.remove('is-changing'), 340);
+    }
+
+    if (!hasDoneInitialZoneSync) {
+      hasDoneInitialZoneSync = true;
+      lastGreetedZone = zone;
+      return;
+    }
+
+    window.clearTimeout(zoneGreetTimer);
+    if (zone === 'hero' || zone === 'detail' || isAtEnd) return;
+    zoneGreetTimer = window.setTimeout(() => {
+      if (getActiveZone() === zone && zone !== lastGreetedZone) {
+        showZoneGreeting(zone);
+      }
+    }, 240);
   }
 
   function speakCat() {

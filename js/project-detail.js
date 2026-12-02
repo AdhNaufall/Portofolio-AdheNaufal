@@ -129,6 +129,14 @@
   `;
   }).join('');
 
+  function resolveProjectImage(fileName) {
+    const clean = String(fileName || '').trim().replace(/^\/+/, '');
+    if (!clean) return '';
+    if (/^(?:https?:)?\/\//i.test(clean) || clean.startsWith('data:')) return clean;
+    const fullRel = clean.startsWith('img/') ? clean : `img/projects/${clean}`;
+    return fullRel.split('/').map((seg, i) => (i === 0 ? seg : encodeURIComponent(seg))).join('/');
+  }
+
   // Build Gallery
   const validThumbnails = (project.thumbnails || []).filter(t => t && typeof t === 'string' && t.trim() !== '');
   const hasMainImage = project.mainImage && typeof project.mainImage === 'string' && project.mainImage.trim() !== '';
@@ -136,7 +144,7 @@
   let galleryHtml = '';
   if (hasMainImage) {
     const thumbsHtml = validThumbnails.map((thumb, i) => `
-      <img src="img/${encodeURIComponent(thumb)}" alt="${project.detailTitle} ${i + 1}" data-src="img/${encodeURIComponent(thumb)}" loading="lazy" decoding="async">
+      <img src="${resolveProjectImage(thumb)}" alt="${project.detailTitle} ${i + 1}" data-src="${resolveProjectImage(thumb)}" data-file="${thumb}" loading="lazy" decoding="async">
     `).join('');
     const thumbsContainerHtml = validThumbnails.length > 0
       ? `<div class="gallery-thumbnails" id="gallery-thumbs">${thumbsHtml}</div>`
@@ -151,7 +159,7 @@
     galleryHtml = `
       <div class="project-gallery">
         <div class="gallery-main" id="gallery-main-trigger" role="button" tabindex="0" aria-label="Open ${project.detailTitle} screenshot in fullscreen viewer">
-          <img id="main-gallery-img" src="img/${encodeURIComponent(project.mainImage)}" alt="${project.detailTitle}" class="main-image" decoding="async">
+          <img id="main-gallery-img" src="${resolveProjectImage(project.mainImage)}" data-file="${project.mainImage}" alt="${project.detailTitle}" class="main-image" decoding="async">
           <span class="gallery-zoom-hint" aria-hidden="true">${zoomIco}<span>Zoom</span></span>
           ${galleryCounterHtml}
         </div>
@@ -213,6 +221,7 @@
     thumbImgs.forEach((thumb, idx) => {
       thumb.addEventListener('click', () => {
         mainImg.src = thumb.dataset.src;
+        if (thumb.dataset.file) mainImg.dataset.file = thumb.dataset.file;
         thumbImgs.forEach(t => t.classList.remove('active-thumb'));
         thumb.classList.add('active-thumb');
         if (galleryCounter) galleryCounter.textContent = `${idx + 1} / ${thumbImgs.length}`;
@@ -280,7 +289,8 @@
     }
 
     function syncMainFromLightbox(fileName) {
-      mainImg.src = `img/${encodeURIComponent(fileName)}`;
+      mainImg.src = resolveProjectImage(fileName);
+      mainImg.dataset.file = fileName;
       if (thumbsContainer) {
         const thumbImgs = thumbsContainer.querySelectorAll('img');
         const tIdx = validThumbnails.indexOf(fileName);
@@ -292,14 +302,14 @@
     function renderSlide(idx) {
       lbIndex = (idx + lightboxSlides.length) % lightboxSlides.length;
       const fileName = lightboxSlides[lbIndex];
-      lbImg.src = `img/${encodeURIComponent(fileName)}`;
+      lbImg.src = resolveProjectImage(fileName);
       lbImg.alt = `${project.detailTitle} screen ${lbIndex + 1}`;
       if (lbCounter) lbCounter.textContent = `${lbIndex + 1} / ${lightboxSlides.length}`;
       syncMainFromLightbox(fileName);
     }
 
     function openLightbox() {
-      const currentFile = decodeURIComponent((mainImg.getAttribute('src') || '').replace(/^img\//, ''));
+      const currentFile = mainImg.dataset.file || decodeURIComponent((mainImg.getAttribute('src') || '').replace(/^img\/(?:projects\/)?/, ''));
       const found = lightboxSlides.indexOf(currentFile);
       renderSlide(found >= 0 ? found : 0);
       modal.classList.add('is-open');

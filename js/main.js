@@ -83,23 +83,108 @@
   });
 })();
 
-// ===== SMOOTH SCROLL for anchor links =====
+// ===== SMOOTH SCROLL & HERO EXPLORE INTERACTION =====
 (function initSmoothScroll() {
+  const exploreCue = document.getElementById('hero-explore-cue');
+  const gateway = document.getElementById('world-trail-gateway');
+  const aboutBanner = document.querySelector('#about .about-header');
+  const aboutSheet = document.querySelector('#about .journal-sheet');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  let arrivedTimer = null;
+  let traversedTimer = null;
+  let scrollRafId = 0;
+
+  function cancelSmoothGlide() {
+    if (scrollRafId) {
+      window.cancelAnimationFrame(scrollRafId);
+      scrollRafId = 0;
+    }
+  }
+
+  ['wheel', 'touchstart'].forEach(evt => {
+    window.addEventListener(evt, cancelSmoothGlide, { passive: true });
+  });
+
+  function glideToElement(el, offsetTop, durationMs, onDone) {
+    cancelSmoothGlide();
+    const startY = window.scrollY;
+    const rawTarget = el.getBoundingClientRect().top + window.scrollY - offsetTop;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const targetY = Math.min(Math.max(0, rawTarget), maxScroll);
+    const delta = targetY - startY;
+    if (Math.abs(delta) < 2) {
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+    const startTime = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / durationMs);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo({ top: startY + delta * eased, behavior: 'instant' });
+      if (t < 1) {
+        scrollRafId = window.requestAnimationFrame(step);
+      } else {
+        scrollRafId = 0;
+        if (typeof onDone === 'function') onDone();
+      }
+    }
+    scrollRafId = window.requestAnimationFrame(step);
+  }
+
+  if (exploreCue && gateway) {
+    exploreCue.addEventListener('mouseenter', () => gateway.classList.add('is-lit'));
+    exploreCue.addEventListener('mouseleave', () => gateway.classList.remove('is-lit'));
+    exploreCue.addEventListener('focus', () => gateway.classList.add('is-lit'));
+    exploreCue.addEventListener('blur', () => gateway.classList.remove('is-lit'));
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const href = this.getAttribute('href');
       if (href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      e.preventDefault();
       if (this.id === 'hero-explore-cue') {
+        const isReduced = reducedMotion && reducedMotion.matches;
+        if (isReduced) {
+          (aboutSheet || target).scrollIntoView({ behavior: 'auto', block: 'start' });
+          return;
+        }
+
+        // 1. Trigger button press bounce + pixel sparkle burst
         this.classList.remove('is-pressed');
         void this.offsetWidth;
         this.classList.add('is-pressed');
-        window.setTimeout(() => this.classList.remove('is-pressed'), 360);
+        window.setTimeout(() => this.classList.remove('is-pressed'), 560);
+
+        // 2. Cascade glow down the 12 cat-paw prints
+        if (gateway) {
+          gateway.classList.remove('is-traversed');
+          void gateway.offsetWidth;
+          gateway.classList.add('is-traversed');
+          window.clearTimeout(traversedTimer);
+          traversedTimer = window.setTimeout(() => gateway.classList.remove('is-traversed'), 1300);
+        }
+
+        // 3. After brief tactile press beat, glide cleanly across the meadow into About Me
+        const scrollTarget = aboutBanner || aboutSheet || target;
+        const headerOffset = window.innerWidth <= 768 ? 104 : 112;
+        window.setTimeout(() => {
+          glideToElement(scrollTarget, headerOffset, 820, () => {
+            if (!aboutSheet) return;
+            aboutSheet.classList.remove('is-arrived');
+            void aboutSheet.offsetWidth;
+            aboutSheet.classList.add('is-arrived');
+            window.clearTimeout(arrivedTimer);
+            arrivedTimer = window.setTimeout(() => aboutSheet.classList.remove('is-arrived'), 1200);
+          });
+        }, 140);
+        return;
       }
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 })();
@@ -133,8 +218,16 @@
   document.querySelectorAll('.stagger-children').forEach(el => staggerObserver.observe(el));
 })();
 
+function resolveSectionImage(sectionFolder, fileName) {
+  const clean = String(fileName || '').trim().replace(/^\/+/, '');
+  if (!clean) return '';
+  if (/^(?:https?:)?\/\//i.test(clean) || clean.startsWith('data:')) return clean;
+  const fullRel = clean.startsWith('img/') ? clean : `img/${sectionFolder}/${clean}`;
+  return fullRel.split('/').map((seg, i) => (i === 0 ? seg : encodeURIComponent(seg))).join('/');
+}
+
 // ===== IMAGE SLIDER (vanilla) =====
-function createSlider(containerEl, images, folder) {
+function createSlider(containerEl, images, folder = 'projects') {
   const validImages = (images || []).filter(img => img && typeof img === 'string' && img.trim() !== '');
   if (validImages.length === 0) return;
   containerEl.classList.add('experience-image-slider');
@@ -144,7 +237,7 @@ function createSlider(containerEl, images, folder) {
 
   validImages.forEach((img, i) => {
     const image = document.createElement('img');
-    image.src = `img/${encodeURIComponent(img)}`;
+    image.src = resolveSectionImage(folder, img);
     image.alt = `slide ${i + 1}`;
     if (i > 0) image.loading = 'lazy';
     image.decoding = 'async';
@@ -224,10 +317,10 @@ function createSlider(containerEl, images, folder) {
     const validSliderImages = (project.sliderImages || []).filter(img => img && typeof img === 'string' && img.trim() !== '');
 
     if (validSliderImages.length > 0) {
-      createSlider(imageDiv, validSliderImages);
+      createSlider(imageDiv, validSliderImages, 'projects');
     } else if (project.mainImage && project.mainImage.trim() !== '') {
       const img = document.createElement('img');
-      img.src = `img/${encodeURIComponent(project.mainImage)}`;
+      img.src = resolveSectionImage('projects', project.mainImage);
       img.alt = project.title;
       img.loading = 'lazy';
       img.decoding = 'async';
@@ -283,6 +376,7 @@ function createSlider(containerEl, images, folder) {
     const item = document.createElement('div');
     item.className = 'experience-item animate-on-scroll';
     item.style.transitionDelay = `${i * 0.1}s`;
+    item.style.setProperty('--exp-row', String(i + 1));
 
     const nodeIcon = document.createElement('span');
     nodeIcon.className = 'exp-node-icon';
@@ -311,7 +405,7 @@ function createSlider(containerEl, images, folder) {
 
     // Slider
     const sliderDiv = document.createElement('div');
-    createSlider(sliderDiv, exp.images);
+    createSlider(sliderDiv, exp.images, 'experience');
 
     contentDiv.appendChild(infoDiv);
     contentDiv.appendChild(sliderDiv);
@@ -350,21 +444,61 @@ function createSlider(containerEl, images, folder) {
   });
 })();
 
-// ===== EMAIL CARD + CLIPBOARD TOAST =====
+// ===== EMAIL CARD + ONE-CLICK CLIPBOARD TOAST =====
 (function initEmail() {
   const emailCard = document.getElementById('email-card');
-  if (emailCard) {
-    emailCard.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('adhenaufalpp@gmail.com').catch(() => {});
-      }
-      if (typeof window.__showStardewToast === 'function') {
-        window.__showStardewToast('Email copied: adhenaufalpp@gmail.com');
-      }
-      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=adhenaufalpp@gmail.com', '_blank');
-    });
+  if (!emailCard) return;
+
+  const email = 'adhenaufalpp@gmail.com';
+  const linkLabel = emailCard.querySelector('.contact-card-link');
+  const defaultLabel = linkLabel?.dataset.defaultLabel || linkLabel?.textContent || 'Copy Email →';
+  let copiedTimer = null;
+
+  function copyWithFallback(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
   }
+
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    } catch (_) {
+      // Ignore if environment blocks synthetic selection copy
+    }
+  }
+
+  emailCard.addEventListener('click', (e) => {
+    e.preventDefault();
+    copyWithFallback(email);
+
+    if (typeof window.__showStardewToast === 'function') {
+      window.__showStardewToast('Email copied to clipboard! ★');
+    } else {
+      const toast = document.getElementById('stardew-toast');
+      if (toast) {
+        toast.textContent = 'Email copied to clipboard! ★';
+        toast.classList.add('is-shown');
+      }
+    }
+
+    emailCard.classList.add('is-copied');
+    if (linkLabel) linkLabel.textContent = 'Copied! ✓';
+    clearTimeout(copiedTimer);
+    copiedTimer = window.setTimeout(() => {
+      emailCard.classList.remove('is-copied');
+      if (linkLabel) linkLabel.textContent = defaultLabel;
+    }, 2200);
+  });
 })();
 
 // ===== FOOTER YEAR =====

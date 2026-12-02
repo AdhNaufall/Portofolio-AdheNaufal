@@ -53,7 +53,7 @@
 
   <!-- ===== HERO ===== -->
   <!-- Background image is set in styles.css via the --hero-image variable on .hero
-       (currently img/hero-cafe.gif) so it can be swapped in one place. -->
+       (currently img/hero/hero-cafe.gif) so it can be swapped in one place. -->
   <section id="home" class="hero">
     <!-- Warm parchment/sunlight scrim for text contrast -->
     <div class="hero-scrim" aria-hidden="true"></div>
@@ -79,19 +79,34 @@
             <rect x="10" y="1" width="2" height="2" fill="#5C3D24"></rect>
           </svg>
 
-          <span class="hero-badge">
-            <span class="px-icon" data-px="sprout" aria-hidden="true"></span>
-            <span>ADHE NAUFAL</span>
-          </span>
+          <div class="hero-badge-row">
+            <span class="hero-badge">
+              <span class="px-icon" data-px="sprout" aria-hidden="true"></span>
+              <span>ADHE NAUFAL</span>
+            </span>
+            <span class="hero-status-pill" aria-label="Status: Open for Work and Collaboration">
+              <span class="hero-status-dot" aria-hidden="true"></span>
+              <span>Open for Work &amp; Collaboration</span>
+            </span>
+          </div>
 
           <h1>Hello, I'm Adhe Naufal Putra Purnomo</h1>
           <p class="tagline">
             A software engineer exploring the art of intuitive design, one pixel at a time.
           </p>
           <div class="hero-buttons">
-            <a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf" class="btn-primary">Download CV</a>
-            <a href="#projects" class="btn-secondary">View Portfolio</a>
-            <a href="#contact" class="btn-secondary">Contact Me</a>
+            <a href="cv/AdheNaufal-CV.pdf" download="AdheNaufal-CV.pdf" class="btn-primary">
+              <span class="px-icon" data-px="download" aria-hidden="true"></span>
+              <span>Download CV</span>
+            </a>
+            <a href="#projects" class="btn-secondary">
+              <span class="px-icon" data-px="grid" aria-hidden="true"></span>
+              <span>View Portfolio</span>
+            </a>
+            <a href="#contact" class="btn-tertiary">
+              <span class="px-icon" data-px="mail" aria-hidden="true"></span>
+              <span>Contact Me</span>
+            </a>
           </div>
 
           <!-- Pixel grass & flower patch (bottom-right corner) -->
@@ -109,14 +124,15 @@
       </div>
     </div>
     <a href="#about" class="hero-explore-cue" id="hero-explore-cue" aria-label="Explore World - scroll to About Me">
-      <svg class="hero-explore-arrow" width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"
+      <svg class="hero-explore-arrow" width="16" height="14" viewBox="0 0 12 10" fill="none" aria-hidden="true"
         focusable="false">
-        <rect x="2" y="1" width="8" height="2" fill="#5C3D24" />
+        <rect x="2" y="1" width="8" height="2" fill="currentColor" />
         <rect x="3" y="3" width="6" height="2" fill="#E5B53A" />
         <rect x="4" y="5" width="4" height="2" fill="#E5B53A" />
-        <rect x="5" y="7" width="2" height="2" fill="#5C3D24" />
+        <rect x="5" y="7" width="2" height="2" fill="currentColor" />
       </svg>
       <span>EXPLORE WORLD</span>
+      <span class="hero-explore-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </a>
   </section>
 
@@ -149,18 +165,36 @@
       </div>
     </div>
 
+    <!-- Transition meadow cat-paw trail between Hero Explore CTA and About Me -->
+    <div class="world-trail-gateway" id="world-trail-gateway" aria-hidden="true">
+      <div class="trail-stepping-stones">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
     <!-- ===== ABOUT ===== -->
     <section id="about" class="section about-section garden-section">
       <div class="container">
-        <div class="journal-sheet animate-on-scroll">
-          <div class="journal-margin-line" aria-hidden="true"></div>
-
-          <div class="journal-grid">
-            <div class="journal-main">
-              <div class="journal-badge-row">
+        <div class="about-header section-gif-banner">
+          <div class="section-banner-scrim" aria-hidden="true"></div>
+          <div class="section-banner-card-wrap">
+            <div class="section-banner-backing" aria-hidden="true"></div>
+            <div class="about-header-copy section-banner-card">
+              <div class="about-badge-row">
                 <span class="section-badge section-badge-sage">
                   <span class="px-icon" data-px="book" aria-hidden="true"></span>
-                  <span>Journal Entry No. 01 — About Me</span>
+                  <span>Journal Entry No. 01</span>
                 </span>
                 <svg width="36" height="16" viewBox="0 0 18 8" fill="none" aria-hidden="true">
                   <rect x="4" y="3" width="10" height="4" fill="#E4EDE2"></rect>
@@ -168,29 +202,42 @@
                   <rect x="2" y="5" width="14" height="2" fill="#7A9A78" fill-opacity="0.4"></rect>
                 </svg>
               </div>
+              <h2 class="about-heading">About Me</h2>
+            </div>
+          </div>
+        </div>
 
-              <h2 class="journal-title">About Me</h2>
+        <div class="journal-sheet animate-on-scroll">
+          <div class="journal-grid">
+            <div class="journal-main">
+              <div class="journal-margin-line" aria-hidden="true"></div>
+              <div class="journal-badge-row">
+                <span class="section-badge section-badge-sage">
+                  <span class="px-icon" data-px="feather" aria-hidden="true"></span>
+                  <span>Character Story &middot; Introduction</span>
+                </span>
+              </div>
 
               <div class="about-content">
                 <p>
-                  As an active student at Binus University who wants to enter and focus on UI/UX Design,
-                  I believe that every digital interaction should feel natural and have its own uniqueness. With this
-                  portfolio,
-                  I want to show my journey in creating experiences that are not only visually appealing, but also
-                  consider the user aspect.
+                  I'm an active student at <span class="rpg-key">BINUS University</span> with a growing passion for
+                  <span class="rpg-key rpg-key-sun">Software Engineering &amp; Web Development</span>exploring how
+                  ideas take shape into intuitive, meaningful digital solutions.
                 </p>
                 <p>
-                  I am currently in a learning phase, where every project I undertake is an opportunity to deepen my
-                  understanding
-                  of Software Engineering, from conducting simple research and creating wireframes to building
-                  prototypes.
-                  I am highly motivated to continue honing my skills and understanding user-friendly design.
+                  Guided by curiosity, I connect <span class="rpg-key">UI/UX Design</span> and real user needs with
+                  hands-on engineering, continuously refining layouts, interactions, and application architecture.
                 </p>
                 <p>
-                  I am very open to collaboration and constructive feedback. I want to continue testing new ideas and
-                  working
-                  enthusiastically to create digital solutions that have a positive impact. Let's connect and learn
-                  together.
+                  Currently, I'm advancing my craft as a <span class="rpg-key rpg-key-peach">Software Engineer
+                    Intern</span>,
+                  contributing to production projects, collaborating across teams, and learning real-world engineering
+                  workflows.
+                </p>
+                <p>
+                  Because learning never stops, I always welcome <span class="rpg-key">New Challenges &amp; Constructive
+                    Feedback</span>improving
+                  one step and one pixel at a time to build software that matters.
                 </p>
               </div>
             </div>
@@ -199,44 +246,68 @@
               <!-- Profile Portrait (Hover/Tap to switch from real photo to 16-bit pixel art) -->
               <figure class="about-profile-card" id="about-profile-card" tabindex="0"
                 aria-label="Profile portrait of Adhe Naufal (hover or tap for 16-bit portrait)">
+                <span class="profile-chat-bubble" aria-hidden="true">Tap / Hover !</span>
                 <div class="about-profile-frame">
-                  <img src="img/profile-1.jpg" alt="Adhe Naufal photo"
+                  <img src="img/about/profile-1.jpg" alt="Adhe Naufal photo"
                     class="about-profile-img about-profile-img-primary" id="about-profile-img-1" width="960"
                     height="960" loading="lazy" decoding="async">
-                  <img src="img/profile-2.jpg" alt="Adhe Naufal pixel art portrait"
+                  <img src="img/about/profile-2.jpg" alt="Adhe Naufal pixel art portrait"
                     class="about-profile-img about-profile-img-hover" id="about-profile-img-2" width="960" height="960"
                     decoding="async">
                 </div>
                 <div class="profile-sparkles" aria-hidden="true">
                   <span class="profile-sparkle sp-tl"></span>
                   <span class="profile-sparkle sp-tr"></span>
+                  <span class="profile-sparkle sp-bl"></span>
                   <span class="profile-sparkle sp-br"></span>
                 </div>
               </figure>
 
-              <!-- Pinned Kraft-Paper Quick Facts Note -->
-              <aside class="journal-facts" aria-label="Quick Facts">
+              <!-- Mini RPG Character Sheet Quick Facts -->
+              <aside class="journal-facts" aria-label="Character Sheet - Field Notes">
                 <div class="journal-pin" aria-hidden="true"></div>
-                <h3 class="journal-facts-title">
-                  <span class="px-icon" data-px="pin" aria-hidden="true"></span>
-                  <span>Field Notes</span>
-                </h3>
+                <div class="journal-facts-head">
+                  <h3 class="journal-facts-title">
+                    <span class="px-icon" data-px="pin" aria-hidden="true"></span>
+                    <span>Field Notes</span>
+                  </h3>
+                  <span class="char-sheet-tag font-mono">STATS</span>
+                </div>
+                <div class="char-sheet-banner">
+                  <span class="px-icon" data-px="sparkles" aria-hidden="true"></span>
+                  <span class="font-mono">LV. 02 &middot; Builder &amp; Designer</span>
+                </div>
                 <dl class="journal-facts-list">
                   <div class="journal-fact-item">
-                    <dt class="font-mono">University</dt>
-                    <dd>Binus University</dd>
+                    <span class="fact-icon" aria-hidden="true"><span class="px-icon" data-px="grad-cap"></span></span>
+                    <div class="fact-copy">
+                      <dt class="font-mono">University</dt>
+                      <dd>Binus University</dd>
+                    </div>
                   </div>
                   <div class="journal-fact-item">
-                    <dt class="font-mono">Focus</dt>
-                    <dd>UI/UX Design &amp; Software Engineering</dd>
+                    <span class="fact-icon fact-icon-sage" aria-hidden="true"><span class="px-icon"
+                        data-px="palette"></span></span>
+                    <div class="fact-copy">
+                      <dt class="font-mono">Focus</dt>
+                      <dd>UI/UX Design &amp; Software Engineering</dd>
+                    </div>
                   </div>
                   <div class="journal-fact-item">
-                    <dt class="font-mono">Practice</dt>
-                    <dd>Research, Wireframing &amp; Prototyping</dd>
+                    <span class="fact-icon fact-icon-peach" aria-hidden="true"><span class="px-icon"
+                        data-px="pencil-ruler"></span></span>
+                    <div class="fact-copy">
+                      <dt class="font-mono">Practice</dt>
+                      <dd>Research, Wireframing &amp; Prototyping</dd>
+                    </div>
                   </div>
                   <div class="journal-fact-item">
-                    <dt class="font-mono">Collaboration</dt>
-                    <dd>Open to feedback &amp; new ideas</dd>
+                    <span class="fact-icon fact-icon-sun" aria-hidden="true"><span class="px-icon"
+                        data-px="users"></span></span>
+                    <div class="fact-copy">
+                      <dt class="font-mono">Collaboration</dt>
+                      <dd>Open to feedback &amp; new ideas</dd>
+                    </div>
                   </div>
                 </dl>
               </aside>
@@ -249,38 +320,43 @@
     <!-- ===== SKILLS ===== -->
     <section id="skills" class="section skills-section garden-section">
       <div class="container">
-        <div class="skills-header animate-on-scroll">
-          <div class="skills-header-copy">
-            <div class="skills-badge-row">
-              <span class="section-badge section-badge-sunflower">
-                <span class="px-icon" data-px="toolbox" aria-hidden="true"></span>
-                <span>Toolkit Inventory</span>
-              </span>
-              <svg width="20" height="20" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <rect x="4" y="5" width="2" height="4" fill="#7A5230"></rect>
-                <rect x="2" y="3" width="3" height="2" fill="#3D6B4F"></rect>
-                <rect x="5" y="2" width="3" height="2" fill="#7A9A78"></rect>
-              </svg>
+        <div class="skills-header section-gif-banner animate-on-scroll">
+          <div class="section-banner-scrim" aria-hidden="true"></div>
+          <div class="section-banner-card-wrap">
+            <div class="section-banner-backing" aria-hidden="true"></div>
+            <div class="skills-header-copy section-banner-card">
+              <div class="skills-badge-row">
+                <span class="section-badge section-badge-sunflower">
+                  <span class="px-icon" data-px="toolbox" aria-hidden="true"></span>
+                  <span>Toolkit Inventory</span>
+                </span>
+                <svg width="20" height="20" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <rect x="4" y="5" width="2" height="4" fill="#7A5230"></rect>
+                  <rect x="2" y="3" width="3" height="2" fill="#3D6B4F"></rect>
+                  <rect x="5" y="2" width="3" height="2" fill="#7A9A78"></rect>
+                </svg>
+              </div>
+              <div class="skills-heading-row">
+                <h2 class="skills-heading">My Skills</h2>
+                <!-- Subtle Pixel Mushroom & Fern Leaf Decoration -->
+                <svg class="skills-decor" width="52" height="23" viewBox="0 0 36 16" fill="none" aria-hidden="true">
+                  <rect x="4" y="12" width="2" height="4" fill="#3D6B4F"></rect>
+                  <rect x="2" y="10" width="2" height="6" fill="#7A9A78"></rect>
+                  <rect x="6" y="9" width="2" height="7" fill="#7A9A78"></rect>
+                  <rect x="14" y="10" width="4" height="6" fill="#FAF5E8"></rect>
+                  <rect x="14" y="10" width="4" height="2" fill="#D2C5AE"></rect>
+                  <rect x="11" y="6" width="10" height="4" fill="#C46A4D"></rect>
+                  <rect x="13" y="4" width="6" height="2" fill="#C46A4D"></rect>
+                  <rect x="13" y="7" width="2" height="2" fill="#FAF5E8"></rect>
+                  <rect x="18" y="6" width="2" height="2" fill="#FAF5E8"></rect>
+                  <rect x="26" y="12" width="2" height="4" fill="#3D6B4F"></rect>
+                  <rect x="29" y="11" width="2" height="5" fill="#7A9A78"></rect>
+                  <rect x="28" y="8" width="4" height="3" fill="#E5B53A"></rect>
+                  <rect x="29" y="9" width="2" height="1" fill="#7A5230"></rect>
+                </svg>
+              </div>
             </div>
-            <h2 class="skills-heading">My Skills</h2>
           </div>
-
-          <!-- Subtle Pixel Mushroom & Fern Leaf Decoration -->
-          <svg class="skills-decor" width="72" height="32" viewBox="0 0 36 16" fill="none" aria-hidden="true">
-            <rect x="4" y="12" width="2" height="4" fill="#3D6B4F"></rect>
-            <rect x="2" y="10" width="2" height="6" fill="#7A9A78"></rect>
-            <rect x="6" y="9" width="2" height="7" fill="#7A9A78"></rect>
-            <rect x="14" y="10" width="4" height="6" fill="#FAF5E8"></rect>
-            <rect x="14" y="10" width="4" height="2" fill="#D2C5AE"></rect>
-            <rect x="11" y="6" width="10" height="4" fill="#C46A4D"></rect>
-            <rect x="13" y="4" width="6" height="2" fill="#C46A4D"></rect>
-            <rect x="13" y="7" width="2" height="2" fill="#FAF5E8"></rect>
-            <rect x="18" y="6" width="2" height="2" fill="#FAF5E8"></rect>
-            <rect x="26" y="12" width="2" height="4" fill="#3D6B4F"></rect>
-            <rect x="29" y="11" width="2" height="5" fill="#7A9A78"></rect>
-            <rect x="28" y="8" width="4" height="3" fill="#E5B53A"></rect>
-            <rect x="29" y="9" width="2" height="1" fill="#7A5230"></rect>
-          </svg>
         </div>
 
         <!-- Wooden Inventory Board Container -->
@@ -292,42 +368,99 @@
                 <span class="px-icon" data-px="wrench" aria-hidden="true"></span>
                 <h3 class="category-title">Tools &amp; Software</h3>
               </div>
-              <span class="inventory-count font-mono">07</span>
+              <span class="inventory-count font-mono">19</span>
             </div>
             <div class="tools-grid stagger-children">
               <div class="tool-item stagger-item">
-                <img src="img/ISO_C++_Logo.svg.png" alt="C++" class="tool-logo" loading="lazy" decoding="async">
+                <img src="img/skills/ISO_C++_Logo.svg.png" alt="C++" class="tool-logo" loading="lazy" decoding="async">
                 <span class="font-mono">C++</span>
               </div>
               <div class="tool-item stagger-item">
-                <img src="img/2945099.webp" alt="Python" class="tool-logo" loading="lazy" decoding="async">
+                <img src="img/skills/2945099.webp" alt="Python" class="tool-logo" loading="lazy" decoding="async">
                 <span class="font-mono">Python</span>
               </div>
               <div class="tool-item stagger-item">
-                <img src="img/javascript-logo-javascript-icon-transparent-free-png.webp" alt="JavaScript"
+                <img src="img/skills/javascript-logo-javascript-icon-transparent-free-png.webp" alt="JavaScript"
                   class="tool-logo" loading="lazy" decoding="async">
                 <span class="font-mono">JavaScript</span>
               </div>
               <div class="tool-item stagger-item">
-                <img src="img/mysql-5-logo-svg-vector.svg" alt="MySQL" class="tool-logo" loading="lazy"
+                <img src="img/skills/lg-661dcd60dabf7-TypeScript.webp" alt="TypeScript" class="tool-logo" loading="lazy"
                   decoding="async">
-                <span class="font-mono">MySQL</span>
+                <span class="font-mono">TypeScript</span>
               </div>
               <div class="tool-item stagger-item">
-                <img
-                  src="img/figma-logo-icon-figma-app-editable-transparent-background-premium-social-media-design-for-digital-download-free-png.webp"
-                  alt="Figma" class="tool-logo" loading="lazy" decoding="async">
-                <span class="font-mono">Figma</span>
+                <img src="img/skills/PHP-logo.svg.webp" alt="PHP" class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">PHP</span>
               </div>
               <div class="tool-item stagger-item">
-                <img src="img/HTML5_logo_and_wordmark.svg.png" alt="HTML" class="tool-logo" loading="lazy"
+                <img src="img/skills/HTML5_logo_and_wordmark.svg.png" alt="HTML" class="tool-logo" loading="lazy"
                   decoding="async">
                 <span class="font-mono">HTML</span>
               </div>
               <div class="tool-item stagger-item">
-                <img src="img/CSS3_logo_and_wordmark.svg.png" alt="CSS" class="tool-logo" loading="lazy"
+                <img src="img/skills/CSS3_logo_and_wordmark.svg.png" alt="CSS" class="tool-logo" loading="lazy"
                   decoding="async">
                 <span class="font-mono">CSS</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/Laravel-Logo.wine.png" alt="Laravel" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">Laravel</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/mysql-5-logo-svg-vector.svg" alt="MySQL" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">MySQL</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/ALL_catalog_22E26_1CnCC5Tnv2.png" alt="Oracle" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">Oracle</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/mongodb.svg" alt="MongoDB" class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">MongoDB</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img
+                  src="img/skills/figma-logo-icon-figma-app-editable-transparent-background-premium-social-media-design-for-digital-download-free-png.webp"
+                  alt="Figma" class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">Figma</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/GitHub_Invertocat_Logo.svg.webp" alt="GitHub" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">GitHub</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/free-postman-logo-icon-svg-download-png-2945092.webp" alt="Postman"
+                  class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">Postman</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/laragon_logo_icon_247873.png" alt="Laragon" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">Laragon</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/metabase_logo_icon_168103.webp" alt="Metabase" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">Metabase</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/Birt-purple-logo.png" alt="BIRT" class="tool-logo" loading="lazy" decoding="async">
+                <span class="font-mono">BIRT</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/ibm-maximo-3-e1705305143308.webp" alt="IBM Maximo" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">IBM Maximo</span>
+              </div>
+              <div class="tool-item stagger-item">
+                <img src="img/skills/ACC-Logo.webp" alt="Autodesk ACC" class="tool-logo" loading="lazy"
+                  decoding="async">
+                <span class="font-mono">Autodesk ACC</span>
               </div>
             </div>
           </div>
@@ -339,38 +472,92 @@
                 <span class="px-icon" data-px="grid" aria-hidden="true"></span>
                 <h3 class="category-title">General Skills</h3>
               </div>
-              <span class="inventory-count font-mono">06</span>
+              <span class="inventory-count font-mono">12</span>
             </div>
             <div class="skills-grid stagger-children">
               <div class="skill-card stagger-item">
-                <span class="px-icon" data-px="pencil-ruler" aria-hidden="true"></span>
-                <h3>UI Design</h3>
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="pencil-ruler" aria-hidden="true"></span>
+                  <h3>UI Design</h3>
+                </div>
                 <p>Creating an attractive and consistent interface</p>
               </div>
               <div class="skill-card stagger-item">
-                <span class="px-icon" data-px="users" aria-hidden="true"></span>
-                <h3>UX Research</h3>
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="search" aria-hidden="true"></span>
+                  <h3>UX Research</h3>
+                </div>
                 <p>Understanding user needs through in-depth research</p>
               </div>
               <div class="skill-card stagger-item">
-                <span class="px-icon" data-px="sitemap" aria-hidden="true"></span>
-                <h3>Wireframing</h3>
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="sitemap" aria-hidden="true"></span>
+                  <h3>Wireframing</h3>
+                </div>
                 <p>Creating an optimal application structure and flow</p>
               </div>
               <div class="skill-card stagger-item">
-                <span class="px-icon" data-px="palette" aria-hidden="true"></span>
-                <h3>Visual Design</h3>
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="palette" aria-hidden="true"></span>
+                  <h3>Visual Design</h3>
+                </div>
                 <p>Developing a strong visual identity</p>
               </div>
               <div class="skill-card stagger-item">
-                <span class="px-icon" data-px="mobile" aria-hidden="true"></span>
-                <h3>Responsive Design</h3>
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="mobile" aria-hidden="true"></span>
+                  <h3>Responsive Design</h3>
+                </div>
                 <p>Creating optimal designs across all devices</p>
               </div>
               <div class="skill-card stagger-item">
-                <span class="px-icon" data-px="code" aria-hidden="true"></span>
-                <h3>Frontend Basics</h3>
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="code" aria-hidden="true"></span>
+                  <h3>Frontend Basics</h3>
+                </div>
                 <p>Understanding HTML, CSS, and JavaScript for collaboration</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="sparkles" aria-hidden="true"></span>
+                  <h3>Problem Solving</h3>
+                </div>
+                <p>Identifying issues and developing effective solutions to technical challenges.</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="chart" aria-hidden="true"></span>
+                  <h3>Analytical Thinking</h3>
+                </div>
+                <p>Analyzing information and understanding problems to support better decisions.</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="users" aria-hidden="true"></span>
+                  <h3>Team Collaboration</h3>
+                </div>
+                <p>Working collaboratively with team members to achieve shared goals.</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="check" aria-hidden="true"></span>
+                  <h3>Software Testing</h3>
+                </div>
+                <p>Testing and validating application functionality to ensure reliability.</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="feather" aria-hidden="true"></span>
+                  <h3>Communication</h3>
+                </div>
+                <p>Communicating ideas and technical information clearly with others.</p>
+              </div>
+              <div class="skill-card stagger-item">
+                <div class="skill-card-head">
+                  <span class="px-icon" data-px="book" aria-hidden="true"></span>
+                  <h3>Technical Documentation</h3>
+                </div>
+                <p>Documenting technical processes, requirements, and system workflows.</p>
               </div>
             </div>
           </div>
@@ -381,34 +568,19 @@
     <!-- ===== PROJECTS ===== -->
     <section id="projects" class="section projects garden-section">
       <div class="container">
-        <div class="projects-header animate-on-scroll">
-          <div class="projects-header-copy">
-            <span class="section-badge section-badge-terracotta">
-              <span class="px-icon" data-px="grid" aria-hidden="true"></span>
-              <span>Selected Work</span>
-            </span>
-            <h2 class="projects-heading">My Projects</h2>
-          </div>
-
-          <!-- Balanced Countryside Pixel Vignette -->
-          <div class="projects-vignette" aria-hidden="true">
-            <svg width="64" height="40" viewBox="0 0 32 20" fill="none">
-              <rect x="4" y="3" width="3" height="3" fill="#E5B53A"></rect>
-              <rect x="9" y="3" width="3" height="3" fill="#E5B53A"></rect>
-              <rect x="7" y="4" width="2" height="4" fill="#5C3D24"></rect>
-              <rect x="5" y="6" width="2" height="2" fill="#E8A07E"></rect>
-              <rect x="9" y="6" width="2" height="2" fill="#E8A07E"></rect>
-              <rect x="16" y="13" width="2" height="6" fill="#3D6B4F"></rect>
-              <rect x="15" y="10" width="4" height="3" fill="#C46A4D"></rect>
-              <rect x="16" y="11" width="2" height="1" fill="#FDF4D7"></rect>
-              <rect x="23" y="14" width="2" height="5" fill="#7A9A78"></rect>
-              <rect x="22" y="11" width="4" height="3" fill="#6CA6CD"></rect>
-              <rect x="23" y="12" width="2" height="1" fill="#FAF5E8"></rect>
-              <rect x="2" y="17" width="28" height="2" fill="#7A9A78"></rect>
-            </svg>
-            <div class="projects-vignette-meta">
-              <span class="projects-vignette-count">08 Builds</span>
-              <span class="font-mono projects-vignette-sub">Web &amp; UI Craft</span>
+        <div class="projects-header section-gif-banner animate-on-scroll">
+          <div class="section-banner-scrim" aria-hidden="true"></div>
+          <div class="section-banner-card-wrap">
+            <div class="section-banner-backing" aria-hidden="true"></div>
+            <div class="projects-header-copy section-banner-card">
+              <div class="projects-badge-row">
+                <span class="section-badge section-badge-terracotta">
+                  <span class="px-icon" data-px="grid" aria-hidden="true"></span>
+                  <span>Selected Work</span>
+                </span>
+                <span class="projects-count-pill font-mono">08 Builds</span>
+              </div>
+              <h2 class="projects-heading">My Projects</h2>
             </div>
           </div>
         </div>
@@ -422,12 +594,21 @@
     <!-- ===== EXPERIENCE ===== -->
     <section id="experience" class="section experience-section garden-section">
       <div class="container">
-        <div class="experience-header animate-on-scroll">
-          <span class="section-badge section-badge-peach">
-            <span class="px-icon" data-px="feather" aria-hidden="true"></span>
-            <span>Field Journal</span>
-          </span>
-          <h2 class="experience-heading">Experience</h2>
+        <div class="experience-header section-gif-banner animate-on-scroll">
+          <div class="section-banner-scrim" aria-hidden="true"></div>
+          <div class="section-banner-card-wrap">
+            <div class="section-banner-backing" aria-hidden="true"></div>
+            <div class="experience-header-copy section-banner-card">
+              <div class="experience-badge-row">
+                <span class="section-badge section-badge-peach">
+                  <span class="px-icon" data-px="feather" aria-hidden="true"></span>
+                  <span>Field Journal</span>
+                </span>
+                <span class="experience-count-pill font-mono">06 Logs</span>
+              </div>
+              <h2 class="experience-heading">Experience</h2>
+            </div>
+          </div>
         </div>
         <div class="experience-list" id="experience-list">
           <!-- Rendered by main.js -->
@@ -438,6 +619,22 @@
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="section contact garden-section">
       <div class="container">
+        <div class="contact-header section-gif-banner">
+          <div class="section-banner-scrim" aria-hidden="true"></div>
+          <div class="section-banner-card-wrap">
+            <div class="section-banner-backing" aria-hidden="true"></div>
+            <div class="contact-header-copy section-banner-card">
+              <div class="contact-badge-row">
+                <span class="section-badge section-badge-terracotta">
+                  <span class="px-icon" data-px="mail" aria-hidden="true"></span>
+                  <span>Village Post Office</span>
+                </span>
+              </div>
+              <h2 class="contact-heading">Contact Me</h2>
+            </div>
+          </div>
+        </div>
+
         <div class="postcard">
           <!-- Airmail / Postcard Top Trim -->
           <div class="airmail-trim" aria-hidden="true">
@@ -452,10 +649,7 @@
           <div class="postcard-body">
             <div class="contact-intro animate-on-scroll">
               <div class="postcard-top-row">
-                <span class="section-badge section-badge-terracotta">
-                  <span class="px-icon" data-px="mail" aria-hidden="true"></span>
-                  <span>Village Post Office</span>
-                </span>
+                <h3 class="contact-subtitle">Let's Connect!</h3>
                 <!-- Cozy Pixel Mailbox Illustration -->
                 <svg width="36" height="36" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <rect x="8" y="10" width="2" height="7" fill="#5C3D24"></rect>
@@ -467,8 +661,6 @@
                   <rect x="5" y="6" width="3" height="2" fill="#FAF5E8"></rect>
                 </svg>
               </div>
-              <h2 class="contact-heading">Contact Me</h2>
-              <h3 class="contact-subtitle">Let's Connect!</h3>
               <p class="contact-description">
                 I'm always excited to discuss new projects, creative ideas, or opportunities to be part of your vision.
                 Feel free to reach out through any of the platforms below!
@@ -500,12 +692,13 @@
                 <p>Follow my journey</p>
                 <span class="contact-card-link">Follow Me →</span>
               </a>
-              <a href="#" class="contact-card stagger-item" id="email-card">
+              <a href="mailto:adhenaufalpp@gmail.com" class="contact-card stagger-item" id="email-card"
+                aria-label="Copy email adhenaufalpp@gmail.com to clipboard">
                 <div class="contact-card-icon email"><span class="px-icon" data-px="mail" aria-hidden="true"></span>
                 </div>
                 <h4>Email</h4>
                 <p>adhenaufalpp@gmail.com</p>
-                <span class="contact-card-link">Send Email →</span>
+                <span class="contact-card-link" data-default-label="Copy Email →">Copy Email →</span>
               </a>
             </div>
 
@@ -579,6 +772,10 @@
 
     <!-- Compact 16-Bit World Explorer Controls & Toast -->
     <div class="stardew-world-hud" id="stardew-world-hud" aria-label="World atmosphere controls">
+      <span class="hud-zone-pill" id="hud-zone-pill" data-zone="about" aria-live="polite">
+        <span class="hud-zone-dot" aria-hidden="true"></span>
+        <span class="hud-zone-label">Zone &middot; About Me</span>
+      </span>
       <button type="button" class="hud-btn hud-breeze-btn" id="breeze-toggle-btn" title="16-bit Falling Leaves: Lush"
         aria-label="Cycle 16-bit falling leaves breeze (Lush, Soft, Still)" aria-pressed="true">
         <span class="px-icon" data-px="sprout" aria-hidden="true"></span>
