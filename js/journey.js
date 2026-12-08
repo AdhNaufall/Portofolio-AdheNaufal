@@ -137,7 +137,7 @@
     }
   }
 
-  const HOME_SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'contact'];
+  const HOME_SECTION_IDS = ['about', 'work-experience', 'skills', 'projects', 'experience', 'contact'];
   const DETAIL_SELECTORS = [
     '.project-header',
     '.project-gallery, .gallery-placeholder',
@@ -287,6 +287,7 @@
   const ZONE_LABELS = {
     hero: 'Zone \u00b7 Village Cafe',
     about: 'Zone \u00b7 About Me',
+    'work-experience': 'Zone \u00b7 Work Quests',
     skills: 'Zone \u00b7 Skills Chest',
     projects: 'Zone \u00b7 Projects',
     experience: 'Zone \u00b7 Field Journal',
@@ -295,6 +296,7 @@
   };
   const ZONE_ARRIVE_QUOTES = {
     about: 'About Me! Tip: Tap Photo!',
+    'work-experience': 'Work Quests! Use \u2190 \u2192!',
     skills: 'Checking Tools Chest!',
     projects: '08 Quests Ahead!',
     experience: 'Reading Field Journal!',
@@ -303,6 +305,7 @@
   const ZONE_QUOTES = {
     hero: ['Meow! \u2665', 'Ready to Explore!', 'Scroll Down to Begin!'],
     about: ['Meow! \u2665', 'Reading About Me!', 'Tip: Hover Portrait!'],
+    'work-experience': ['Meow! \u2665', '02 Work Quests!', 'Use \u2190 \u2192 or Swipe!'],
     skills: ['Meow! \u2665', 'Checking Tools Chest!', 'Tip: Hover Any Tool!'],
     projects: ['Meow! \u2665', '08 Quests Ahead!', 'Purr... Crafty Builds!'],
     experience: ['Meow! \u2665', 'Reading Field Journal!', '06 Quests Logged!'],

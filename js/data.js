@@ -268,6 +268,56 @@ const projectsData = {
 
 const projectsList = ['sinefolis', 'adaloker', 'verdant', 'cisco', 'movie-rec', 'pms-priamanaya', 'tanalumina', 'tananotes'].map(id => projectsData[id]);
 
+// ===== DATA: WORK EXPERIENCES =====
+// Drop your real work photos into img/work-experience/ and list filenames in `images`.
+const workExperiences = [
+  {
+    id: 'work-1',
+    tabLabel: '01 · PMO Intern',
+    type: 'Internship',
+    period: 'Febuary 2026',
+    icon: 'code',
+    role: 'Project Management Officer Intern',
+    company: 'PT. Tanjung Sauh Power',
+    location: 'Batam - Indonesia · Onsite ',
+    summary: 'Supported the Project Management Office (PMO) in managing digital project documentation and workflows using Autodesk Construction Cloud (ACC) for large-scale power plant projects. Contributed to document organization and platform administration to support data integration and collaboration between engineering and project teams. Gained practical exposure to project management processes and Steam Power Plant (PLTU) operations.',
+    highlights: [
+      'Assisted in administering Autodesk Construction Cloud (ACC) to support digital project documentation workflows.',
+      'Supported document organization and information management for engineering and project teams.',
+      'Gained insights into project coordination, document control, and large-scale power plant operations.',
+    ],
+    tags: ['ACC', 'Autodesk', 'Document Control', "Project Management"],
+    images: [
+      'work-1.1-TSP.jpeg',
+      'work-1.2-TSP.jpeg',
+      'Work-1.3-TSP.jpeg',
+      'work-1.4-TSP.jpeg',
+    ],
+  },
+  {
+    id: 'work-2',
+    tabLabel: '02 · Junior Software Engineer intern',
+    type: 'Internship',
+    period: 'Febuary 2026 - Febuary 2027',
+    icon: 'pencil-ruler',
+    role: 'Software Engineer Intern',
+    company: 'PT. Priamanaya Energy',
+    location: 'Jakarta - Menteng · ',
+    summary: 'Contributing to the development and improvement of internal digital solutions to support business operations and streamline operational workflows at Priamanaya Energy. Gaining hands-on experience across various areas of software engineering, including web application development, database management, operational reporting, dashboard development, and API integration. Working on internal systems and reporting solutions by translating operational requirements into practical technical implementations, while collaborating with different teams to improve data accessibility, system functionality, and overall workflow efficiency.',
+    highlights: [
+      'Developed and enhanced features for an internal Property Management System (PMS), supporting operational modules such as Security, Engineering, and Cleaning, with a focus on improving daily property management workflows.',
+      'Built and maintained operational reporting applications using PHP and SQL, transforming operational data into structured reports to support monitoring, documentation, and decision-making processes.',
+      'Developed interactive data visualizations and monitoring dashboards using Metabase, while conducting REST API testing, troubleshooting, and functional improvements to support system reliability and data integration.',
+    ],
+    tags: ['Business Process Automation', 'Application Development', 'PHP', 'MySQL', 'Data Visualization'],
+    images: [
+      'Work2.1-PR.jpeg',
+      'work-2.2-PR.jpeg',
+      'work-2.3-PR.jpeg',
+    ],
+  },
+];
+
 // ===== DATA: EXPERIENCES =====
 const experiences = [
   {

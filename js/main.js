@@ -282,6 +282,230 @@ function createSlider(containerEl, images, folder = 'projects') {
   }
 }
 
+// ===== RENDER WORK EXPERIENCE (Looping Game-Card Deck) =====
+(function initWorkExperienceDeck() {
+  const deck = document.getElementById('work-deck');
+  if (!deck || typeof workExperiences === 'undefined' || !Array.isArray(workExperiences) || workExperiences.length === 0) {
+    return;
+  }
+
+  const countPill = document.querySelector('.work-count-pill');
+  if (countPill) {
+    const n = workExperiences.length;
+    countPill.textContent = `${String(n).padStart(2, '0')} ${n === 1 ? 'Role' : 'Roles'}`;
+  }
+
+  let currentIdx = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let ignoreSwipe = false;
+
+  const icon = (name, cls = '') =>
+    `<span class="px-icon${cls ? ' ' + cls : ''}" aria-hidden="true">${window.getPixelIconSvg ? window.getPixelIconSvg(name) : ''}</span>`;
+
+  // Stacked game-card stage with desktop < / > arrows
+  const stage = document.createElement('div');
+  stage.className = 'work-deck-stage';
+
+  const sidePrev = document.createElement('button');
+  sidePrev.type = 'button';
+  sidePrev.className = 'work-nav-btn is-prev';
+  sidePrev.setAttribute('aria-label', 'Previous work experience');
+  sidePrev.innerHTML = icon('chevron-left');
+
+  const sideNext = document.createElement('button');
+  sideNext.type = 'button';
+  sideNext.className = 'work-nav-btn is-next';
+  sideNext.setAttribute('aria-label', 'Next work experience');
+  sideNext.innerHTML = icon('chevron-right');
+
+  const cardSlot = document.createElement('div');
+  cardSlot.className = 'work-card-slot';
+
+  const backLayer2 = document.createElement('div');
+  backLayer2.className = 'work-card-layer is-back-2';
+  backLayer2.setAttribute('aria-hidden', 'true');
+
+  const backLayer1 = document.createElement('div');
+  backLayer1.className = 'work-card-layer is-back-1';
+  backLayer1.setAttribute('aria-hidden', 'true');
+
+  const cardArticle = document.createElement('article');
+  cardArticle.className = 'work-card';
+
+  cardSlot.appendChild(backLayer2);
+  cardSlot.appendChild(backLayer1);
+  cardSlot.appendChild(cardArticle);
+
+  stage.appendChild(sidePrev);
+  stage.appendChild(cardSlot);
+  stage.appendChild(sideNext);
+
+  // Bottom indicator strip (dots + mobile-only < / > icon buttons)
+  const controls = document.createElement('div');
+  controls.className = 'work-deck-controls';
+
+  const footPrev = document.createElement('button');
+  footPrev.type = 'button';
+  footPrev.className = 'work-ctrl-arrow is-prev';
+  footPrev.setAttribute('aria-label', 'Previous work experience');
+  footPrev.innerHTML = icon('chevron-left');
+
+  const dotsWrap = document.createElement('div');
+  dotsWrap.className = 'work-deck-dots';
+  const dotBtns = workExperiences.map((item, idx) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = `work-dot${idx === 0 ? ' is-active' : ''}`;
+    d.setAttribute('aria-label', `View ${item.role}`);
+    d.addEventListener('click', () => {
+      if (idx === currentIdx) return;
+      goTo(idx, idx > currentIdx ? 'next' : 'prev');
+    });
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
+  const footStatus = document.createElement('span');
+  footStatus.className = 'work-foot-status font-mono';
+  footStatus.textContent = `01 / ${String(workExperiences.length).padStart(2, '0')}`;
+
+  const footCenter = document.createElement('div');
+  footCenter.className = 'work-deck-center';
+  footCenter.appendChild(dotsWrap);
+  footCenter.appendChild(footStatus);
+
+  const footNext = document.createElement('button');
+  footNext.type = 'button';
+  footNext.className = 'work-ctrl-arrow is-next';
+  footNext.setAttribute('aria-label', 'Next work experience');
+  footNext.innerHTML = icon('chevron-right');
+
+  controls.appendChild(footPrev);
+  controls.appendChild(footCenter);
+  controls.appendChild(footNext);
+
+  deck.appendChild(stage);
+  deck.appendChild(controls);
+
+  if (workExperiences.length <= 1) {
+    [sidePrev, sideNext, footPrev, footNext].forEach(b => { b.hidden = true; });
+    backLayer1.hidden = true;
+    backLayer2.hidden = true;
+  }
+
+  function renderCard(item, idx, dir) {
+    const totalStr = String(workExperiences.length).padStart(2, '0');
+    const curStr = String(idx + 1).padStart(2, '0');
+    const altClass = idx % 2 === 1 ? ' is-alt' : '';
+
+    const tagsHtml = (item.tags || []).map((tag, tIdx) => {
+      const tone = tIdx % 3 === 1 ? 'is-peach' : (tIdx % 3 === 2 ? 'is-sun' : 'is-sage');
+      return `<span class="work-tag ${tone}">${tag}</span>`;
+    }).join('');
+
+    const highlightsHtml = (item.highlights || []).map(pt =>
+      `<li><span class="work-bullet" aria-hidden="true">▸</span><span>${pt}</span></li>`
+    ).join('');
+
+    cardArticle.className = `work-card${altClass}`;
+    cardArticle.innerHTML = `
+      <div class="work-card-window">
+        <div class="work-card-bar${altClass}">
+          <div class="work-bar-left">
+            <div class="window-dots" aria-hidden="true">
+              <span class="window-dot dot-terracotta"></span>
+              <span class="window-dot dot-sunflower"></span>
+              <span class="window-dot dot-sage"></span>
+            </div>
+            <span class="work-type-pill font-mono">${item.type || 'Work'}</span>
+            <span class="work-period-pill font-mono">${item.period || ''}</span>
+          </div>
+          <span class="work-bar-index font-mono">${curStr} / ${totalStr}</span>
+        </div>
+        <div class="work-card-body">
+          <div class="work-card-main">
+            <div class="work-card-meta">
+              <span class="work-company-badge">${icon('building')} <strong>${item.company}</strong></span>
+              ${item.location ? `<span class="work-location-text">${item.location}</span>` : ''}
+            </div>
+            <h3 class="work-card-role">${icon(item.icon || 'code', 'work-role-ico')}<span>${item.role}</span></h3>
+            <p class="work-card-summary">${item.summary || ''}</p>
+            ${highlightsHtml ? `<ul class="work-card-highlights">${highlightsHtml}</ul>` : ''}
+            ${tagsHtml ? `<div class="work-card-tags">${tagsHtml}</div>` : ''}
+          </div>
+          <div class="work-card-media-col">
+            <div class="work-card-media"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const mediaBox = cardArticle.querySelector('.work-card-media');
+    if (mediaBox) {
+      const validImgs = (item.images || []).filter(img => img && typeof img === 'string' && img.trim() !== '');
+      if (validImgs.length > 0) {
+        createSlider(mediaBox, validImgs, 'work-experience');
+      } else {
+        mediaBox.innerHTML = `
+          <div class="image-placeholder">
+            <span class="px-icon" aria-hidden="true">${window.getPixelIconSvg ? window.getPixelIconSvg('camera') : ''}</span>
+            <span>Work Photo Soon</span>
+          </div>
+        `;
+      }
+    }
+
+    if (dir === 'next' || dir === 'prev') {
+      void cardArticle.offsetWidth;
+      cardArticle.classList.add(dir === 'next' ? 'is-slide-next' : 'is-slide-prev');
+    }
+
+    footStatus.textContent = `${curStr} / ${totalStr}`;
+    dotBtns.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+  }
+
+  function goTo(targetIdx, dir) {
+    const len = workExperiences.length;
+    if (len <= 1) return;
+    currentIdx = ((targetIdx % len) + len) % len;
+    renderCard(workExperiences[currentIdx], currentIdx, dir);
+  }
+
+  sidePrev.addEventListener('click', () => goTo(currentIdx - 1, 'prev'));
+  sideNext.addEventListener('click', () => goTo(currentIdx + 1, 'next'));
+  footPrev.addEventListener('click', () => goTo(currentIdx - 1, 'prev'));
+  footNext.addEventListener('click', () => goTo(currentIdx + 1, 'next'));
+
+  deck.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goTo(currentIdx + 1, 'next');
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(currentIdx - 1, 'prev');
+    }
+  });
+
+  cardSlot.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    ignoreSwipe = Boolean(e.target.closest('.prev-button, .next-button, button, a'));
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  cardSlot.addEventListener('touchend', (e) => {
+    if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      goTo(currentIdx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+    }
+  }, { passive: true });
+
+  renderCard(workExperiences[0], 0, null);
+})();
+
 // ===== RENDER PROJECTS =====
 (function renderProjects() {
   const grid = document.getElementById('projects-grid');
