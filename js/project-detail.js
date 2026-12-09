@@ -124,9 +124,21 @@
     ? `<a href="project-detail.html?id=${project.next}" onclick="sessionStorage.setItem('selectedProjectId', '${project.next}')" class="nav-button next">Next Project ${nextIco}</a>`
     : `<span></span>`;
 
-  const liveDemoBtn = (project.liveDemo && project.liveDemo.trim() !== '')
-    ? `<a href="${project.liveDemo}" target="_blank" rel="noreferrer" class="btn-primary live-demo-btn">Live Demo</a>`
+  const hasLiveDemo = Boolean(project.liveDemo && project.liveDemo.trim() !== '');
+  const liveDemoBtn = hasLiveDemo
+    ? `<a href="${project.liveDemo}" target="_blank" rel="noreferrer" class="btn-primary live-demo-btn">Live Demo <span aria-hidden="true">↗</span></a>`
     : '';
+
+  const topBar = document.getElementById('detail-top-bar');
+  if (topBar && hasLiveDemo) {
+    const topLiveLink = document.createElement('a');
+    topLiveLink.href = project.liveDemo;
+    topLiveLink.target = '_blank';
+    topLiveLink.rel = 'noreferrer';
+    topLiveLink.className = 'detail-top-live';
+    topLiveLink.innerHTML = '<span>Live Demo</span><span aria-hidden="true">↗</span>';
+    topBar.appendChild(topLiveLink);
+  }
 
   const featuresHtml = (project.features || []).map(f => {
     const fIco = window.getPixelIconSvg ? `<span class="px-icon" aria-hidden="true">${window.getPixelIconSvg(f.icon || 'check')}</span>` : '';
