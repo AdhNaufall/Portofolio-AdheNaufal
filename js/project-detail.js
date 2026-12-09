@@ -98,8 +98,20 @@
     sessionStorage.setItem('selectedProjectId', id);
   }
 
-  // Update page title
-  document.title = `${project.detailTitle} – Adhe Naufal Portfolio`;
+  // Update page title and dynamic document meta tags
+  const pageTitle = `${project.detailTitle} – Adhe Naufal Portfolio`;
+  document.title = pageTitle;
+  const pageDesc = project.shortDesc || project.overview || '';
+  const setMeta = (selector, value) => {
+    if (!value) return;
+    const tag = document.querySelector(selector);
+    if (tag) tag.setAttribute('content', value);
+  };
+  setMeta('meta[name="description"]', pageDesc);
+  setMeta('meta[property="og:title"]', pageTitle);
+  setMeta('meta[property="og:description"]', pageDesc);
+  setMeta('meta[name="twitter:title"]', pageTitle);
+  setMeta('meta[name="twitter:description"]', pageDesc);
 
   // Build Prev / Next Navigation Buttons
   const prevIco = window.getPixelIconSvg ? `<span class="px-icon" aria-hidden="true">${window.getPixelIconSvg('arrow-left')}</span>` : '';
