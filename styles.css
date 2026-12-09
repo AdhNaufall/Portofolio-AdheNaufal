@@ -94,13 +94,17 @@ body {
   color: var(--text-dark);
   background-color: var(--color-cream);
   background-image:
+    url("img/journey/overworld-parchment-tile.svg"),
     radial-gradient(circle at 18% 8%, rgba(253, 244, 215, 0.78) 0%, transparent 48%),
-    radial-gradient(circle at 85% 24%, rgba(228, 237, 226, 0.68) 0%, transparent 52%),
+    radial-gradient(circle at 85% 24%, rgba(220, 236, 224, 0.66) 0%, transparent 52%),
+    radial-gradient(circle at 72% 76%, rgba(227, 239, 247, 0.42) 0%, transparent 48%),
     linear-gradient(to bottom,
       #FCF6E6 0%,
-      #F8F2DF 32%,
-      #F1F3E4 68%,
-      #E6EFE0 100%);
+      #F7F1DE 32%,
+      #EFF2E2 68%,
+      #E4EFE0 100%);
+  background-size: 96px 96px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
@@ -225,6 +229,7 @@ h6 {
 .garden-section,
 .detail-top-bar,
 .project-detail-container,
+.projects-archive-main,
 .countryside-world .footer {
   position: relative;
   z-index: 2;
@@ -3742,8 +3747,8 @@ h6 {
   align-items: center;
   justify-content: flex-start;
   background-color: #202D3E;
-  border-color: #202D3E;
-  box-shadow: 4px 4px 0 #202D3E;
+  border-color: var(--border-dark);
+  box-shadow: var(--shadow-pixel-card);
 }
 
 .experience-header.section-gif-banner::before {
@@ -3767,11 +3772,11 @@ h6 {
 
 .experience-header .section-banner-backing {
   background: #8ABBD6;
-  border-color: #202D3E;
+  border-color: var(--border-dark);
 }
 
 .experience-header .section-banner-card {
-  border-color: #202D3E;
+  border-color: var(--border-dark);
 }
 
 .experience-header .experience-image-slider.is-zoomable .slider-container {
@@ -4023,7 +4028,7 @@ h6 {
   font-size: clamp(1.45rem, 2.5vw, 1.85rem);
   font-weight: 600;
   line-height: 1.12;
-  color: #202D3E;
+  color: var(--text-dark);
 }
 
 .experience-list {
@@ -4044,7 +4049,7 @@ h6 {
       #4699BB 10px,
       #E8D4B2 10px,
       #E8D4B2 18px);
-  border: 1px solid #202D3E;
+  border: 2px solid var(--border-dark);
   border-radius: var(--radius-full);
 }
 
@@ -4067,10 +4072,10 @@ h6 {
   height: 2rem;
   background: #DCEEF5;
   border-radius: var(--radius-md);
-  border: 2px solid #202D3E;
+  border: 2px solid var(--border-dark);
   box-shadow:
     inset 0 2px 0 rgba(255, 253, 248, 0.7),
-    3px 3px 0px #202D3E;
+    var(--shadow-brutalist-sm);
   transition: background-color 240ms ease-out,
     box-shadow 240ms ease-out;
   z-index: 2;
@@ -4086,7 +4091,7 @@ h6 {
     inset 0 2px 0 rgba(255, 253, 248, 0.9),
     0 0 0 3px rgba(255, 214, 122, 0.72),
     0 0 12px rgba(255, 214, 122, 0.45),
-    3px 3px 0px #202D3E;
+    var(--shadow-brutalist-sm);
 }
 
 .exp-node-icon {
@@ -4123,8 +4128,8 @@ h6 {
   width: 1.65rem;
   height: 6px;
   background: #4699BB;
-  border-top: 2px solid #202D3E;
-  border-bottom: 2px solid #202D3E;
+  border-top: 2px solid var(--border-dark);
+  border-bottom: 2px solid var(--border-dark);
   pointer-events: none;
   transition: background-color 240ms ease-out;
   z-index: 1;
@@ -4143,15 +4148,15 @@ h6 {
   grid-template-columns: minmax(0, 1fr) 154px;
   gap: 0.85rem;
   align-items: center;
-  background: linear-gradient(180deg, #FBFDFE 0%, #F4F7FA 100%);
+  background: var(--color-surface-lowest);
   padding: 0.85rem 0.95rem;
   border-radius: var(--radius-lg);
-  border: 2px solid #202D3E;
+  border: 2px solid var(--border-dark);
   border-top: 5px solid #4C6E9D;
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -2px 0 rgba(76, 110, 157, 0.08),
-    4px 4px 0px #202D3E;
+    inset 0 -2px 0 rgba(92, 61, 36, 0.08),
+    var(--shadow-pixel-card);
   transition: transform var(--duration-state) ease-out,
     box-shadow var(--duration-state) ease-out;
 }
@@ -4164,15 +4169,15 @@ h6 {
   transform: translate(-1px, -2px);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -2px 0 rgba(76, 110, 157, 0.12),
-    5px 5px 0px #202D3E;
+    inset 0 -2px 0 rgba(92, 61, 36, 0.12),
+    var(--shadow-pixel-hover);
 }
 
 .experience-item[data-lit="true"] .experience-content {
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.95),
     0 0 0 3px rgba(255, 214, 122, 0.5),
-    4px 4px 0px #202D3E;
+    var(--shadow-pixel-card);
 }
 
 .experience-info {
@@ -4207,7 +4212,7 @@ h6 {
   font-size: 0.96rem;
   line-height: 1.3;
   margin-bottom: 0.18rem;
-  color: #202D3E;
+  color: var(--text-dark);
 }
 
 .experience-title i,
@@ -4240,10 +4245,10 @@ h6 {
   padding: 3px;
   height: auto;
   aspect-ratio: 4 / 3;
-  background: #FFFDF8;
-  border: 2px solid #202D3E;
+  background: var(--color-surface-lowest);
+  border: 2px solid var(--border-dark);
   border-radius: var(--radius-md);
-  box-shadow: 2px 2px 0px #202D3E;
+  box-shadow: var(--shadow-brutalist-sm);
 }
 
 @media (min-width: 960px) {
@@ -6643,7 +6648,137 @@ h6 {
   --vpx: 2px;
 }
 
-/* 1. Lightweight GPU-only pure-CSS falling 16-bit leaf & petal breeze (zero JS RAF, zero scroll coupling) */
+/* 1. Lightweight GPU-only pure-CSS falling 16-bit leaf breeze & distant overworld clouds */
+.overworld-clouds-layer {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.overworld-cloud {
+  position: absolute;
+  left: 0;
+  width: var(--cloud-w, 152px);
+  height: calc(var(--cloud-w, 152px) * 0.42);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  opacity: var(--cloud-op, 0.72);
+  filter: drop-shadow(0 3px 0 rgba(122, 154, 120, 0.14));
+  pointer-events: none;
+  will-change: transform;
+  animation: overworldCloudDrift var(--cloud-dur, 96s) linear var(--cloud-delay, 0s) infinite;
+}
+
+.overworld-cloud-a {
+  background-image: url("img/journey/overworld-cloud-a.svg");
+  height: calc(var(--cloud-w, 176px) * 0.417);
+}
+
+.overworld-cloud-b {
+  background-image: url("img/journey/overworld-cloud-b.svg");
+  height: calc(var(--cloud-w, 136px) * 0.444);
+}
+
+.overworld-cloud-c {
+  background-image: url("img/journey/overworld-cloud-c.svg");
+  height: calc(var(--cloud-w, 102px) * 0.462);
+}
+
+@keyframes overworldCloudDrift {
+  0% {
+    transform: translate3d(-220px, 0, 0);
+  }
+  50% {
+    transform: translate3d(50vw, 4px, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 220px), 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .overworld-cloud {
+    width: calc(var(--cloud-w, 136px) * 0.72);
+    opacity: calc(var(--cloud-op, 0.7) * 0.85);
+  }
+
+  .overworld-cloud.is-desktop-only,
+  .sky-bird.is-desktop-only {
+    display: none;
+  }
+}
+
+.sky-bird {
+  position: absolute;
+  left: 0;
+  width: var(--bird-w, 22px);
+  height: calc(var(--bird-w, 22px) * 0.571);
+  opacity: var(--bird-op, 0.58);
+  pointer-events: none;
+  will-change: transform;
+  animation: skyBirdGlide var(--bird-dur, 56s) linear var(--bird-delay, 0s) infinite;
+}
+
+.sky-bird-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url("img/journey/sky-bird-up.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  animation: skyBirdFlap var(--flap-dur, 0.88s) steps(1, end) infinite;
+}
+
+@keyframes skyBirdGlide {
+  0% {
+    transform: translate3d(-60px, 0, 0);
+  }
+  25% {
+    transform: translate3d(26vw, -9px, 0);
+  }
+  50% {
+    transform: translate3d(52vw, 3px, 0);
+  }
+  75% {
+    transform: translate3d(78vw, -7px, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 60px), 2px, 0);
+  }
+}
+
+@keyframes skyBirdFlap {
+  0%,
+  58%,
+  100% {
+    background-image: url("img/journey/sky-bird-up.svg");
+  }
+  60%,
+  88% {
+    background-image: url("img/journey/sky-bird-down.svg");
+  }
+}
+
+html.gp-leaves-paused .overworld-cloud,
+html.gp-leaves-paused .sky-bird,
+html.gp-leaves-paused .sky-bird-inner {
+  animation-play-state: paused !important;
+}
+
+html.gp-no-leaves .overworld-clouds-layer {
+  display: none !important;
+}
+
 .stardew-breeze-wrap {
   position: fixed;
   top: 64px;
@@ -6664,7 +6799,7 @@ h6 {
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
-  animation: stardewLeafFall var(--fall-dur, 14s) linear var(--fall-delay, 0s) infinite;
+  animation: stardewLeafFall var(--fall-dur, 18s) linear var(--fall-delay, 0s) infinite;
 }
 
 .breeze-leaf-inner {
@@ -6683,31 +6818,46 @@ h6 {
   background-image: url("img/journey/breeze-leaf-sage.svg");
 }
 
-.breeze-leaf-gold .breeze-leaf-inner {
-  background-image: url("img/journey/breeze-leaf-gold.svg");
+.breeze-leaf-dandelion {
+  height: var(--leaf-w, 18px);
 }
 
-.breeze-leaf-autumn .breeze-leaf-inner {
-  background-image: url("img/journey/breeze-leaf-autumn.svg");
+.breeze-leaf-dandelion .breeze-leaf-inner {
+  background-image: url("img/journey/breeze-dandelion.svg");
+  filter: drop-shadow(0 1px 0 rgba(122, 154, 120, 0.18));
+  animation-name: breezeDandelionSway;
+}
+
+.breeze-leaf-petal-peach,
+.breeze-leaf-petal-gold {
+  height: calc(var(--leaf-w, 15px) * 0.75);
+}
+
+.breeze-leaf-petal-peach .breeze-leaf-inner {
+  background-image: url("img/journey/breeze-petal-peach.svg");
+}
+
+.breeze-leaf-petal-gold .breeze-leaf-inner {
+  background-image: url("img/journey/breeze-petal-gold.svg");
 }
 
 @keyframes stardewLeafFall {
   0% {
     opacity: 0;
-    transform: translate3d(0, -10vh, 0);
+    transform: translate3d(0, -8vh, 0);
   }
 
   10% {
-    opacity: 0.62;
+    opacity: 0.76;
   }
 
   88% {
-    opacity: 0.62;
+    opacity: 0.72;
   }
 
   100% {
     opacity: 0;
-    transform: translate3d(var(--drift-x, 16px), 104vh, 0);
+    transform: translate3d(var(--wind-x, 26vw), 106vh, 0);
   }
 }
 
@@ -6721,8 +6871,18 @@ h6 {
   }
 }
 
+@keyframes breezeDandelionSway {
+  0% {
+    transform: translate3d(-7px, 0, 0) rotate(-6deg);
+  }
+
+  100% {
+    transform: translate3d(9px, 0, 0) rotate(7deg);
+  }
+}
+
 @media (max-width: 1023px) {
-  .breeze-leaf:nth-child(n+5) {
+  .breeze-leaf.is-desktop-only {
     display: none;
   }
 }
@@ -7133,6 +7293,74 @@ html.gp-no-leaves .stardew-breeze-wrap {
   display: none !important;
 }
 
+/* ===== 16-BIT VILLAGE PATH SECTION DIVIDERS ===== */
+.village-divider {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  width: calc(100% - 4rem);
+  margin: -5.25rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.village-divider-rule {
+  flex: 1 1 0;
+  height: 4px;
+  opacity: 0.72;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--border-dark) 0 4px,
+    transparent 4px 10px,
+    var(--color-sage) 10px 14px,
+    transparent 14px 20px
+  );
+  background-size: 20px 2px;
+  background-position: center;
+  background-repeat: repeat-x;
+}
+
+.village-divider-rule--left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+}
+
+.village-divider-rule--right {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 45%);
+}
+
+.village-divider-motif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.village-divider-motif svg {
+  display: block;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+  filter: drop-shadow(0 2px 0 rgba(92, 61, 36, 0.16));
+}
+
+@media (max-width: 768px) {
+  .village-divider {
+    width: calc(100% - 2.5rem);
+    margin: -2.25rem auto;
+    gap: 0.65rem;
+  }
+
+  .village-divider-motif svg {
+    width: 78px;
+    height: 32px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .garden-section::before,
@@ -7163,6 +7391,9 @@ html.gp-no-leaves .stardew-breeze-wrap {
   .exp-branch,
   .breeze-leaf,
   .breeze-leaf-inner,
+  .overworld-cloud,
+  .sky-bird,
+  .sky-bird-inner,
   .header-progress-bar,
   .about-profile-card,
   .about-profile-img,
@@ -7182,5 +7413,13 @@ html.gp-no-leaves .stardew-breeze-wrap {
   .footer-firefly {
     transition: none !important;
     animation: none !important;
+  }
+
+  .overworld-cloud {
+    transform: translate3d(var(--cloud-static-x, 72vw), 0, 0) !important;
+  }
+
+  .sky-bird {
+    display: none !important;
   }
 }

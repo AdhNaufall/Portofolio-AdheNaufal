@@ -457,18 +457,22 @@
   // World HUD visibility & Top button
   const hud = document.getElementById('stardew-world-hud');
   const hero = document.querySelector('#home');
+  const footerEl = document.querySelector('footer.footer');
   const topBtn = document.getElementById('scroll-top-btn');
   const breezeBtn = document.getElementById('breeze-toggle-btn');
 
   function syncHudVisibility() {
     if (!hud) return;
+    const nearFooter = footerEl
+      ? footerEl.getBoundingClientRect().top <= window.innerHeight - 24
+      : false;
     if (!hero) {
-      hud.classList.add('is-visible');
+      hud.classList.toggle('is-visible', !nearFooter);
       return;
     }
     const rect = hero.getBoundingClientRect();
     const pastHero = window.scrollY > 140 && rect.bottom <= window.innerHeight * 0.72;
-    hud.classList.toggle('is-visible', pastHero);
+    hud.classList.toggle('is-visible', pastHero && !nearFooter);
   }
 
   window.addEventListener('scroll', syncHudVisibility, { passive: true });
@@ -481,7 +485,7 @@
     });
   }
 
-  // Mount lightweight pure-CSS falling 16-bit leaf sprites (0 JS RAF cost, 0 scroll coupling)
+  // Mount lightweight pure-CSS 16-bit overworld clouds behind falling leaves (0 JS RAF cost)
   let wrap = document.getElementById('stardew-breeze-wrap');
   if (!wrap) {
     wrap = document.createElement('div');
@@ -491,30 +495,101 @@
     world.insertBefore(wrap, world.firstChild);
   }
 
-  // Calm 7-leaf desktop / 4-leaf mobile falling leaf breeze along side margins (keeps text unobstructed)
+  let cloudsLayer = document.getElementById('overworld-clouds-layer');
+  if (!cloudsLayer) {
+    cloudsLayer = document.createElement('div');
+    cloudsLayer.id = 'overworld-clouds-layer';
+    cloudsLayer.className = 'overworld-clouds-layer';
+    cloudsLayer.setAttribute('aria-hidden', 'true');
+    world.insertBefore(cloudsLayer, wrap);
+  }
+
+  // Distant 16-bit pixel clouds drifting slowly across the sky behind cards
+  const CLOUD_SPECS = [
+    // [kind, topPct, widthPx, durationSec, delaySec, opacity, staticLeftVw]
+    ['a',  8, 176,  96, -18, 0.80, 76],
+    ['b', 24, 136,  82, -52, 0.72, 14],
+    ['c', 39, 102, 114, -78, 0.64, 84],
+    ['a', 55, 164, 104, -40, 0.74, 70],
+    ['b', 71, 128,  88, -12, 0.68, 20],
+    ['c', 85,  96, 122, -92, 0.60, 80],
+  ];
+
+  if (cloudsLayer.children.length === 0) {
+    const cloudFrag = document.createDocumentFragment();
+    for (let i = 0; i < CLOUD_SPECS.length; i++) {
+      const [kind, top, width, dur, delay, opacity, staticVw] = CLOUD_SPECS[i];
+      const cloud = document.createElement('span');
+      cloud.className = i >= 3
+        ? `overworld-cloud overworld-cloud-${kind} is-desktop-only`
+        : `overworld-cloud overworld-cloud-${kind}`;
+      cloud.style.top = `${top}%`;
+      cloud.style.setProperty('--cloud-w', `${width}px`);
+      cloud.style.setProperty('--cloud-dur', `${dur}s`);
+      cloud.style.setProperty('--cloud-delay', `${delay}s`);
+      cloud.style.setProperty('--cloud-op', String(opacity));
+      cloud.style.setProperty('--cloud-static-x', `${staticVw}vw`);
+      cloudFrag.appendChild(cloud);
+    }
+    cloudsLayer.appendChild(cloudFrag);
+  }
+
+  // 2 calm distant pixel birds gliding across the cloud plane
+  const BIRD_SPECS = [
+    // [topPct, widthPx, glideDurSec, delaySec, flapSec, opacity, desktopOnly]
+    [15, 24, 54, -14, 0.86, 0.62, false],
+    [47, 19, 68, -42, 0.94, 0.50, true],
+  ];
+
+  if (!cloudsLayer.querySelector('.sky-bird')) {
+    const birdFrag = document.createDocumentFragment();
+    for (let i = 0; i < BIRD_SPECS.length; i++) {
+      const [top, width, dur, delay, flap, opacity, desktopOnly] = BIRD_SPECS[i];
+      const bird = document.createElement('span');
+      bird.className = desktopOnly ? 'sky-bird is-desktop-only' : 'sky-bird';
+      bird.style.top = `${top}%`;
+      bird.style.setProperty('--bird-w', `${width}px`);
+      bird.style.setProperty('--bird-dur', `${dur}s`);
+      bird.style.setProperty('--bird-delay', `${delay}s`);
+      bird.style.setProperty('--flap-dur', `${flap}s`);
+      bird.style.setProperty('--bird-op', String(opacity));
+
+      const wing = document.createElement('span');
+      wing.className = 'sky-bird-inner';
+      bird.appendChild(wing);
+      birdFrag.appendChild(bird);
+    }
+    cloudsLayer.appendChild(birdFrag);
+  }
+
+  // Unified left-to-right diagonal spring breeze matching drifting overworld clouds
   const LEAF_SPECS = [
-    // [leftPct, sizePx, durationSec, delaySec, driftXpx, swaySec, kind]
-    [4,  16, 17.5, -2.0,  16, 4.0, 'sage'],
-    [9,  15, 20.5, -10.5,-14, 4.4, 'gold'],
-    [90, 16, 18.5, -6.2,  15, 4.1, 'sage'],
-    [95, 15, 21.5, -13.8,-14, 4.6, 'autumn'],
-    // Desktop-only (nth-child(n+5) hidden below 1024px)
-    [6,  18, 19.0, -7.4, -15, 4.2, 'autumn'],
-    [12, 15, 22.5, -14.2, 14, 4.7, 'sage'],
-    [93, 18, 16.8, -4.5, -16, 3.9, 'gold'],
+    // [startLeftPct, sizePx, durationSec, delaySec, windVw, swaySec, kind, desktopOnly]
+    [-4,  18, 22.0,  -3.5, 28, 4.8, 'dandelion',   false],
+    [66,  17, 20.5, -11.0, 24, 4.4, 'dandelion',   false],
+    [14,  15, 18.5,  -7.2, 26, 3.9, 'petal-peach', false],
+    [74,  15, 19.5, -14.8, 22, 4.1, 'petal-gold',  false],
+    [2,   16, 17.8,  -5.4, 24, 4.2, 'sage',        false],
+    // Desktop-only additions for balanced wide-screen depth
+    [42,  19, 24.5, -16.2, 30, 5.1, 'dandelion',   true],
+    [80,  16, 21.8,  -8.6, 20, 4.6, 'dandelion',   true],
+    [52,  14, 19.2,  -1.8, 26, 3.8, 'petal-peach', true],
+    [70,  17, 18.4, -12.4, 22, 4.0, 'sage',        true],
   ];
 
   if (wrap.children.length === 0) {
     const frag = document.createDocumentFragment();
     for (let i = 0; i < LEAF_SPECS.length; i++) {
-      const [left, size, dur, delay, drift, sway, kind] = LEAF_SPECS[i];
+      const [left, size, dur, delay, windVw, sway, kind, desktopOnly] = LEAF_SPECS[i];
       const leaf = document.createElement('span');
-      leaf.className = `breeze-leaf breeze-leaf-${kind}`;
+      leaf.className = desktopOnly
+        ? `breeze-leaf breeze-leaf-${kind} is-desktop-only`
+        : `breeze-leaf breeze-leaf-${kind}`;
       leaf.style.left = `${left}%`;
       leaf.style.setProperty('--leaf-w', `${size}px`);
       leaf.style.setProperty('--fall-dur', `${dur}s`);
       leaf.style.setProperty('--fall-delay', `${delay}s`);
-      leaf.style.setProperty('--drift-x', `${drift}px`);
+      leaf.style.setProperty('--wind-x', `${windVw}vw`);
       leaf.style.setProperty('--sway-dur', `${sway}s`);
 
       const inner = document.createElement('span');
@@ -530,7 +605,7 @@
     root.classList.toggle('gp-leaves-paused', !leavesActive);
     if (breezeBtn) {
       breezeBtn.setAttribute('aria-pressed', leavesActive ? 'true' : 'false');
-      breezeBtn.setAttribute('title', leavesActive ? '16-bit Falling Leaves: Active' : '16-bit Falling Leaves: Paused');
+      breezeBtn.setAttribute('title', leavesActive ? '16-bit Sky & Leaves: Active' : '16-bit Sky & Leaves: Paused');
     }
   }
 
@@ -538,7 +613,7 @@
     breezeBtn.addEventListener('click', () => {
       leavesActive = !leavesActive;
       syncBreezeBtnUI();
-      showToast(leavesActive ? '16-bit Leaves: Active' : '16-bit Leaves: Paused');
+      showToast(leavesActive ? '16-bit Sky & Leaves: Active' : '16-bit Sky & Leaves: Paused');
     });
   }
   syncBreezeBtnUI();
@@ -546,7 +621,9 @@
   window.__stardewBreeze = {
     engine: 'pure-css-gpu',
     desktopCount: LEAF_SPECS.length,
-    mobileCount: 12,
+    cloudCount: CLOUD_SPECS.length,
+    birdCount: BIRD_SPECS.length,
+    mobileCount: LEAF_SPECS.filter(item => !item[7]).length,
     scrollCoupled: false,
     active: () => leavesActive,
   };
