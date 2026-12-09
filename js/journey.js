@@ -315,6 +315,7 @@
 
   function getActiveZone() {
     if (document.getElementById('project-detail-container')) return 'detail';
+    if (document.getElementById('projects-archive-page')) return 'projects';
     const vh = window.innerHeight || document.documentElement.clientHeight || 900;
     const docH = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
     if (window.scrollY + vh >= docH - 120) return 'contact';

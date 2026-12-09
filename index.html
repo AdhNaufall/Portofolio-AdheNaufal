@@ -662,7 +662,17 @@
               aria-label="Next projects"></button>
           </div>
 
-          <div class="projects-pagination" id="projects-pagination" role="navigation" aria-label="Projects pages"></div>
+          <div class="projects-controls-bar" id="projects-controls-bar">
+            <button type="button" class="projects-mob-btn projects-page-prev" id="projects-mob-prev"
+              aria-label="Previous projects slide"></button>
+            <a href="projects.html" class="projects-all-toggle" id="projects-all-link">
+              <span class="px-icon" data-px="grid" aria-hidden="true"></span>
+              <span class="projects-all-label font-mono">See All Projects (09)</span>
+              <span class="projects-all-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <button type="button" class="projects-mob-btn projects-page-next" id="projects-mob-next"
+              aria-label="Next projects slide"></button>
+          </div>
         </div>
       </div>
     </section>
@@ -866,6 +876,7 @@
 
   <script src="js/pixel-icons.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/projects-ui.js"></script>
   <script src="js/main.js"></script>
   <script src="js/journey.js"></script>
 </body>

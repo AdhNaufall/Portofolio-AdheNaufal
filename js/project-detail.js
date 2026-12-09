@@ -130,14 +130,26 @@
     : '';
 
   const topBar = document.getElementById('detail-top-bar');
-  if (topBar && hasLiveDemo) {
-    const topLiveLink = document.createElement('a');
-    topLiveLink.href = project.liveDemo;
-    topLiveLink.target = '_blank';
-    topLiveLink.rel = 'noreferrer';
-    topLiveLink.className = 'detail-top-live';
-    topLiveLink.innerHTML = '<span>Live Demo</span><span aria-hidden="true">↗</span>';
-    topBar.appendChild(topLiveLink);
+  if (topBar) {
+    const backLink = topBar.querySelector('.back-to-projects');
+    if (backLink) {
+      let returnUrl = '';
+      try { returnUrl = sessionStorage.getItem('projectsReturnUrl') || ''; } catch (_) {}
+      if (returnUrl === 'projects.html') {
+        backLink.href = 'projects.html';
+        const spanLabel = backLink.querySelector('span:last-child');
+        if (spanLabel) spanLabel.textContent = 'Back to All Projects';
+      }
+    }
+    if (hasLiveDemo) {
+      const topLiveLink = document.createElement('a');
+      topLiveLink.href = project.liveDemo;
+      topLiveLink.target = '_blank';
+      topLiveLink.rel = 'noreferrer';
+      topLiveLink.className = 'detail-top-live';
+      topLiveLink.innerHTML = '<span>Live Demo</span><span aria-hidden="true">↗</span>';
+      topBar.appendChild(topLiveLink);
+    }
   }
 
   const featuresHtml = (project.features || []).map(f => {
