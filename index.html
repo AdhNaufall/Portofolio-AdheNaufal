@@ -614,8 +614,19 @@
           </div>
         </div>
 
-        <div class="projects-grid stagger-children" id="projects-grid">
-          <!-- Rendered by main.js -->
+        <div class="projects-carousel" id="projects-carousel" tabindex="0" aria-roledescription="carousel"
+          aria-label="My Projects carousel">
+          <div class="projects-carousel-stage">
+            <button type="button" class="projects-side-btn projects-side-prev" id="projects-side-prev"
+              aria-label="Previous projects"></button>
+            <div class="projects-grid stagger-children" id="projects-grid">
+              <!-- Rendered by main.js -->
+            </div>
+            <button type="button" class="projects-side-btn projects-side-next" id="projects-side-next"
+              aria-label="Next projects"></button>
+          </div>
+
+          <div class="projects-pagination" id="projects-pagination" role="navigation" aria-label="Projects pages"></div>
         </div>
       </div>
     </section>

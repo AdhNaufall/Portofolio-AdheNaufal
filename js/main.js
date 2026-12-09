@@ -506,14 +506,64 @@ function createSlider(containerEl, images, folder = 'projects') {
   renderCard(workExperiences[0], 0, null);
 })();
 
-// ===== RENDER PROJECTS =====
+// ===== RENDER PROJECTS (1-ROW HORIZONTAL CAROUSEL) =====
 (function renderProjects() {
   const grid = document.getElementById('projects-grid');
+  const pagination = document.getElementById('projects-pagination');
+  const sidePrev = document.getElementById('projects-side-prev');
+  const sideNext = document.getElementById('projects-side-next');
+  const carousel = document.getElementById('projects-carousel') || document.getElementById('projects');
   if (!grid) return;
 
-  projectsList.forEach((project, i) => {
+  const icon = (name) => (window.getPixelIconSvg ? window.getPixelIconSvg(name) : '');
+  const totalProjects = projectsList.length;
+
+  // Update builds count badge automatically as new projects are added
+  const countEl = document.querySelector('.projects-count-pill, .projects-vignette-count');
+  if (countEl) {
+    countEl.textContent = `${String(totalProjects).padStart(2, '0')} Builds`;
+  }
+
+  function getPageSize() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1023) return 2;
+    return 3;
+  }
+
+  let pageSize = getPageSize();
+  let currentPage = 0;
+  let isTransitioning = false;
+  let transitionTimer = null;
+  let cleanupTimer = null;
+  let hasShownCards = false;
+  let lockedRowHeight = 0;
+
+  function getTotalPages(size = pageSize) {
+    return Math.max(1, Math.ceil(totalProjects / size));
+  }
+
+  if (sidePrev) {
+    sidePrev.innerHTML = icon('chevron-left');
+    sidePrev.addEventListener('click', () => goToPage(currentPage - 1, 'prev'));
+  }
+  if (sideNext) {
+    sideNext.innerHTML = icon('chevron-right');
+    sideNext.addEventListener('click', () => goToPage(currentPage + 1, 'next'));
+  }
+
+  function buildProjectCard(project, globalIdx, staggerIdx, direction) {
     const card = document.createElement('article');
-    card.className = 'project-card stagger-item';
+    if (direction === 'next' || direction === 'prev') {
+      card.className = `project-card visible is-enter-${direction}`;
+      card.style.setProperty('--pg-i', String(staggerIdx));
+    } else if (hasShownCards) {
+      card.className = 'project-card visible';
+    } else {
+      card.className = 'project-card stagger-item';
+    }
+    if (globalIdx % 2 === 1) {
+      card.classList.add('is-alt');
+    }
 
     // Pixel window frame (Stitch aesthetic)
     const windowFrame = document.createElement('div');
@@ -531,7 +581,7 @@ function createSlider(containerEl, images, folder = 'projects') {
         <span class="window-dot dot-sage"></span>
       </div>
       <span class="window-title font-mono">${project.id}.app</span>
-      <span class="window-index font-mono">${String(i + 1).padStart(2, '0')}</span>
+      <span class="window-index font-mono">${String(globalIdx + 1).padStart(2, '0')}</span>
     `;
 
     // Image / Slider area
@@ -554,7 +604,7 @@ function createSlider(containerEl, images, folder = 'projects') {
       const placeholder = document.createElement('div');
       placeholder.className = 'image-placeholder';
       placeholder.innerHTML = `
-        <span class="px-icon" aria-hidden="true">${window.getPixelIconSvg ? window.getPixelIconSvg('grid') : ''}</span>
+        <span class="px-icon" aria-hidden="true">${icon('grid')}</span>
         <span>Screenshots Coming Soon</span>
       `;
       imageDiv.appendChild(placeholder);
@@ -581,14 +631,295 @@ function createSlider(containerEl, images, folder = 'projects') {
 
     card.appendChild(windowFrame);
     card.appendChild(contentDiv);
-    grid.appendChild(card);
+    return card;
+  }
+
+  let prevBtn = null;
+  let nextBtn = null;
+  let dotsWrap = null;
+  let statusEl = null;
+  let dotBtns = [];
+
+  function syncPaginationUi(direction) {
+    const totalPages = getTotalPages();
+    const singlePage = totalPages <= 1;
+
+    if (sidePrev) sidePrev.hidden = singlePage;
+    if (sideNext) sideNext.hidden = singlePage;
+
+    if (!pagination) return;
+    if (singlePage) {
+      pagination.hidden = true;
+      return;
+    }
+    pagination.hidden = false;
+
+    if (!dotsWrap) {
+      pagination.innerHTML = '';
+
+      prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'projects-page-btn projects-page-prev';
+      prevBtn.setAttribute('aria-label', 'Previous projects slide');
+      prevBtn.innerHTML = icon('chevron-left');
+      prevBtn.addEventListener('click', () => goToPage(currentPage - 1, 'prev'));
+
+      const center = document.createElement('div');
+      center.className = 'projects-page-center';
+
+      dotsWrap = document.createElement('div');
+      dotsWrap.className = 'projects-page-dots';
+      dotsWrap.setAttribute('aria-label', 'Project carousel slides');
+
+      statusEl = document.createElement('span');
+      statusEl.className = 'projects-page-status font-mono';
+      statusEl.setAttribute('aria-live', 'polite');
+
+      center.appendChild(dotsWrap);
+      center.appendChild(statusEl);
+
+      nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'projects-page-btn projects-page-next';
+      nextBtn.setAttribute('aria-label', 'Next projects slide');
+      nextBtn.innerHTML = icon('chevron-right');
+      nextBtn.addEventListener('click', () => goToPage(currentPage + 1, 'next'));
+
+      pagination.appendChild(prevBtn);
+      pagination.appendChild(center);
+      pagination.appendChild(nextBtn);
+    }
+
+    if (dotBtns.length !== totalPages) {
+      dotsWrap.innerHTML = '';
+      dotBtns = [];
+      for (let p = 0; p < totalPages; p++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'projects-page-dot';
+        dot.setAttribute('aria-label', `Projects slide ${p + 1} of ${totalPages}`);
+        dot.addEventListener('click', () => {
+          if (p === currentPage) return;
+          goToPage(p, p > currentPage ? 'next' : 'prev');
+        });
+        dotsWrap.appendChild(dot);
+        dotBtns.push(dot);
+      }
+    }
+
+    dotBtns.forEach((dot, p) => {
+      const active = p === currentPage;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+
+    const curStr = String(currentPage + 1).padStart(2, '0');
+    const totalStr = String(totalPages).padStart(2, '0');
+    statusEl.textContent = `${curStr} / ${totalStr}`;
+
+    if (direction === 'next' || direction === 'prev') {
+      statusEl.classList.remove('is-pop');
+      void statusEl.offsetWidth;
+      statusEl.classList.add('is-pop');
+    }
+  }
+
+  function updateLockedHeight(renderedRealCount) {
+    if (window.innerWidth <= 768) {
+      grid.style.minHeight = '';
+      grid.style.removeProperty('--slot-row-h');
+      lockedRowHeight = 0;
+      return;
+    }
+
+    if (renderedRealCount >= pageSize) {
+      grid.style.minHeight = '';
+      const measured = Math.ceil(grid.getBoundingClientRect().height);
+      if (measured > 0) {
+        lockedRowHeight = measured;
+        grid.style.minHeight = `${measured}px`;
+      }
+      const firstCard = grid.querySelector('.project-card');
+      if (firstCard) {
+        const cardH = Math.ceil(firstCard.getBoundingClientRect().height);
+        if (cardH > 0) {
+          grid.style.setProperty('--slot-row-h', `${cardH}px`);
+        }
+      }
+    } else if (lockedRowHeight > 0) {
+      grid.style.minHeight = `${lockedRowHeight}px`;
+    }
+  }
+
+  function renderPage(targetPage, direction) {
+    const totalPages = getTotalPages();
+    currentPage = ((targetPage % totalPages) + totalPages) % totalPages;
+
+    const startIdx = currentPage * pageSize;
+    const endIdx = Math.min(startIdx + pageSize, totalProjects);
+    const pageProjects = projectsList.slice(startIdx, endIdx);
+
+    if (grid.querySelector('.project-card.visible')) {
+      hasShownCards = true;
+    }
+
+    clearTimeout(cleanupTimer);
+    grid.classList.remove('is-leaving-next', 'is-leaving-prev');
+
+    if (direction === 'next' || direction === 'prev') {
+      hasShownCards = true;
+    }
+
+    const totalInRow = window.innerWidth > 768 ? pageSize : pageProjects.length;
+    const staggerFor = (idx) => (direction === 'prev' ? Math.max(0, totalInRow - 1 - idx) : idx);
+
+    grid.innerHTML = '';
+    pageProjects.forEach((project, localIdx) => {
+      const card = buildProjectCard(project, startIdx + localIdx, staggerFor(localIdx), direction);
+      grid.appendChild(card);
+    });
+
+    if (window.innerWidth > 768 && totalPages > 1 && pageProjects.length < pageSize) {
+      const emptySlots = pageSize - pageProjects.length;
+      for (let s = 0; s < emptySlots; s++) {
+        const slotNum = endIdx + s + 1;
+        const localIdx = pageProjects.length + s;
+        const ghost = document.createElement('div');
+        ghost.className = 'project-slot-ghost';
+        if (direction === 'next' || direction === 'prev') {
+          ghost.classList.add(`is-enter-${direction}`);
+          ghost.style.setProperty('--pg-i', String(staggerFor(localIdx)));
+        }
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.innerHTML = `
+          <span class="slot-ghost-index font-mono">${String(slotNum).padStart(2, '0')}</span>
+          <span class="slot-ghost-icon">${icon('sprout')}</span>
+          <span class="slot-ghost-label font-mono">Empty Slot</span>
+        `;
+        grid.appendChild(ghost);
+      }
+    }
+
+    if (direction === 'next' || direction === 'prev') {
+      const clearMs = 120 + (totalInRow * 45) + 340;
+      cleanupTimer = window.setTimeout(() => {
+        grid.querySelectorAll('.project-card, .project-slot-ghost').forEach(c => {
+          c.classList.remove('is-enter-next', 'is-enter-prev');
+          c.style.removeProperty('--pg-i');
+        });
+      }, clearMs);
+    }
+
+    syncPaginationUi(direction);
+    updateLockedHeight(pageProjects.length);
+  }
+
+  function goToPage(targetPage, dir) {
+    const totalPages = getTotalPages();
+    if (totalPages <= 1) return;
+
+    const normalized = ((targetPage % totalPages) + totalPages) % totalPages;
+    if (normalized === currentPage && !isTransitioning) return;
+
+    hasShownCards = true;
+    clearTimeout(transitionTimer);
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || isTransitioning) {
+      isTransitioning = false;
+      renderPage(normalized, prefersReduced ? 'jump' : dir);
+      return;
+    }
+
+    isTransitioning = true;
+    if (window.innerWidth > 768) {
+      const realCards = grid.querySelectorAll('.project-card').length;
+      const curH = Math.ceil(grid.getBoundingClientRect().height);
+      if (realCards >= pageSize && curH > 0) {
+        lockedRowHeight = curH;
+      }
+      if (lockedRowHeight > 0) {
+        grid.style.minHeight = `${lockedRowHeight}px`;
+      }
+      const firstCard = grid.querySelector('.project-card');
+      if (firstCard) {
+        const cardH = Math.ceil(firstCard.getBoundingClientRect().height);
+        if (cardH > 0) {
+          grid.style.setProperty('--slot-row-h', `${cardH}px`);
+        }
+      }
+    }
+
+    grid.classList.remove('is-leaving-next', 'is-leaving-prev');
+    void grid.offsetWidth;
+    grid.classList.add(dir === 'prev' ? 'is-leaving-prev' : 'is-leaving-next');
+
+    transitionTimer = window.setTimeout(() => {
+      isTransitioning = false;
+      renderPage(normalized, dir);
+    }, 150);
+  }
+
+  if (carousel) {
+    carousel.addEventListener('keydown', (e) => {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToPage(currentPage + 1, 'next');
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToPage(currentPage - 1, 'prev');
+      }
+    });
+  }
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let ignoreSwipe = false;
+
+  grid.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    ignoreSwipe = Boolean(e.target.closest('.prev-button, .next-button, button, a'));
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  grid.addEventListener('touchend', (e) => {
+    if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      goToPage(currentPage + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+    }
+  }, { passive: true });
+
+  let resizeRaf = null;
+  window.addEventListener('resize', () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      const nextSize = getPageSize();
+      if (nextSize !== pageSize) {
+        const anchorIdx = currentPage * pageSize;
+        pageSize = nextSize;
+        lockedRowHeight = 0;
+        renderPage(Math.floor(anchorIdx / pageSize), 'jump');
+      } else {
+        lockedRowHeight = 0;
+        updateLockedHeight(grid.querySelectorAll('.project-card').length);
+      }
+    });
   });
 
-  // Update builds count badge automatically as new projects are added
-  const countEl = document.querySelector('.projects-count-pill, .projects-vignette-count');
-  if (countEl) {
-    countEl.textContent = `${String(projectsList.length).padStart(2, '0')} Builds`;
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const realCards = grid.querySelectorAll('.project-card').length;
+      if (realCards >= pageSize) {
+        updateLockedHeight(realCards);
+      }
+    });
   }
+
+  renderPage(0, null);
 })();
 
 // ===== RENDER EXPERIENCE =====
