@@ -298,7 +298,7 @@
     about: 'About Me! Tip: Tap Photo!',
     'work-experience': 'Work Quests! Use \u2190 \u2192!',
     skills: 'Checking Tools Chest!',
-    projects: '08 Quests Ahead!',
+    projects: '09 Quests Ahead!',
     experience: 'Reading Field Journal!',
     contact: "Let's Connect! \u2665",
   };
@@ -307,7 +307,7 @@
     about: ['Meow! \u2665', 'Reading About Me!', 'Tip: Hover Portrait!'],
     'work-experience': ['Meow! \u2665', '02 Work Quests!', 'Use \u2190 \u2192 or Swipe!'],
     skills: ['Meow! \u2665', 'Checking Tools Chest!', 'Tip: Hover Any Tool!'],
-    projects: ['Meow! \u2665', '08 Quests Ahead!', 'Purr... Crafty Builds!'],
+    projects: ['Meow! \u2665', '09 Quests Ahead!', 'Purr... Crafty Builds!'],
     experience: ['Meow! \u2665', 'Reading Field Journal!', '06 Quests Logged!'],
     contact: ["Quest Complete! Let's talk?", 'Yeayy, Finish! \u2605', 'Meow! \u2665 Drop a Note!'],
     detail: ['Inspecting Build!', 'Meow! \u2665 Nice Details!', 'Check Main Features!'],

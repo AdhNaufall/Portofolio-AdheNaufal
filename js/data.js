@@ -262,11 +262,43 @@ const projectsData = {
       { icon: 'fas fa-file-export', title: 'Multi-Format Document Export', desc: 'Export notes into PDF, Markdown with YAML frontmatter, or plain text directly from the browser for flexible document access and sharing.' },
     ],
     prev: 'tanalumina',
+    next: 'savoria',
+  },
+  savoria: {
+    id: 'savoria',
+    title: 'Savoria Digital Jar',
+    categories: ['uiux', 'web'],
+    tags: ['Personal Project', 'Web Application', 'Frontend Development', 'UI/UX Design', 'Interactive Journal', 'Mindfulness'],
+    shortDesc: 'A personal digital gratitude journal and virtual memory jar to collect and revisit little moments of gratitude.',
+    detailTitle: 'SAVORIA',
+    subtitle: 'Digital Gratitude Journal & Memory Jar',
+    mainImage: 'Screenshot 2026-12-09 114702.png',
+    thumbnails: [
+      'Screenshot 2026-12-09 114702.png',
+      'Screenshot 2026-12-09 114744.png',
+      'Screenshot 2026-12-09 114755.png',
+      'Screenshot 2026-12-09 102712.png',
+    ],
+    sliderImages: [
+      'Screenshot 2026-12-09 114702.png',
+      'Screenshot 2026-12-09 114744.png',
+      'Screenshot 2026-12-09 114755.png',
+      'Screenshot 2026-12-09 102712.png',
+    ],
+    overview: "Savoria is a personal digital gratitude journal designed to help users appreciate and preserve the little moments that make each day meaningful. Through an interactive virtual gratitude jar, users can record daily reflections, collect positive memories, and revisit meaningful experiences whenever they need a reminder of life's simple joys. The platform offers a calming and intuitive experience that encourages mindfulness and builds a habit of everyday gratitude.",
+    liveDemo: 'https://savoria-digital-jar.vercel.app/',
+    features: [
+      { icon: 'fas fa-pen-to-square', title: 'Daily Gratitude Journal', desc: 'Record daily moments of gratitude through simple writing prompts and customizable journal entries.' },
+      { icon: 'fas fa-heart', title: 'Interactive Gratitude Jar', desc: 'Store personal gratitude entries inside a virtual jar, creating a growing collection of meaningful everyday memories.' },
+      { icon: 'fas fa-wand-magic-sparkles', title: 'Random Memory Discovery', desc: 'Rediscover previously saved gratitude entries through a random memory feature.' },
+      { icon: 'fas fa-file-alt', title: 'Personal Memory Archive', desc: 'Browse, search, and revisit previously saved memories in an organized personal archive.' },
+    ],
+    prev: 'tananotes',
     next: null,
   },
 };
 
-const projectsList = ['sinefolis', 'adaloker', 'verdant', 'cisco', 'movie-rec', 'pms-priamanaya', 'tanalumina', 'tananotes'].map(id => projectsData[id]);
+const projectsList = ['sinefolis', 'adaloker', 'verdant', 'cisco', 'movie-rec', 'pms-priamanaya', 'tanalumina', 'tananotes', 'savoria'].map(id => projectsData[id]);
 
 // ===== DATA: WORK EXPERIENCES =====
 // Drop your real work photos into img/work-experience/ and list filenames in `images`.

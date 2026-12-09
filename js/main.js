@@ -585,7 +585,7 @@ function createSlider(containerEl, images, folder = 'projects') {
   });
 
   // Update builds count badge automatically as new projects are added
-  const countEl = document.querySelector('.projects-vignette-count');
+  const countEl = document.querySelector('.projects-count-pill, .projects-vignette-count');
   if (countEl) {
     countEl.textContent = `${String(projectsList.length).padStart(2, '0')} Builds`;
   }
